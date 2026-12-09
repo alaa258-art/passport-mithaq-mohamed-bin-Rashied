@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة جواز الميثاق | توثيق إنجازات الطلاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f766e;--g2:#0b4d47;--gold:#c89b2f;--ink:#0f172a;--mut:#5b6b78;--bg:#f6faf9;--line:#e5eceb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:#fff;line-height:1.8}
+h1,h2,h3,.dsp{font-family:'Cairo',sans-serif;line-height:1.3}
+img{display:block;max-width:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{background:var(--g2);color:#d7efec;font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cairo';font-weight:900;color:var(--g2);font-size:18px}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:20px;font-style:normal}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 12px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mut)}
+.menu a:hover{background:#f1f6f5;color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:'Tajawal';font-weight:700;font-size:16px;padding:13px 22px;border-radius:14px;transition:.2s}
+.btn-p{background:var(--g);color:#fff}.btn-p:hover{background:var(--g2)}
+.btn-o{background:#fff;color:var(--g);border:1.5px solid var(--g)}.btn-o:hover{background:#f0f7f6}
+.btn-w{background:#fff;color:var(--g2)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.mob{display:none;border-top:1px solid var(--line);padding:10px 0}
+.mob a{display:block;padding:11px 20px;font-weight:700}
+.hero{background:linear-gradient(160deg,#f0f7f6,#fff 60%);padding:34px 0 46px}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.kick{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--gold);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5vw,48px);color:var(--g2)}
+.hero p.lead{color:var(--mut);font-size:17px;margin:16px 0 22px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--mut);font-weight:700}
+.stars{color:var(--gold);letter-spacing:2px}
+.himg{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(11,77,71,.45)}
+.himg img{width:100%;height:360px}
+.float{position:absolute;inset-inline-start:16px;bottom:16px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.3);min-width:190px}
+.float b{font-family:'Cairo';font-size:26px;color:var(--g)}
+.float span{display:block;font-size:13px;color:var(--mut)}
+.pbar{height:7px;background:#e8efee;border-radius:99px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:50%;background:var(--gold);border-radius:99px}
+.strip{background:var(--g2);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 20px;text-align:center}
+.strip b{display:block;font-family:'Cairo';font-size:26px}
+.strip span{font-size:13px;color:#a9d6d1}
+section{padding:64px 0}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 38px}
+.sec-h h2{font-size:clamp(23px,3.6vw,34px);color:var(--g2)}
+.sec-h p{color:var(--mut);margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:19px;margin-bottom:8px;color:var(--g2)}
+.card p{color:var(--mut);font-size:15px}
+.ic{width:46px;height:46px;border-radius:14px;background:#eef6f5;color:var(--g);display:grid;place-items:center;margin-bottom:14px}
+.alt{background:var(--bg)}
+.lvl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.chip b{color:var(--g)}
+.tcard{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tcard img{width:100%;height:170px}
+.tcard .in{padding:20px}
+.tag{display:inline-block;background:#eef6f5;color:var(--g);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px;margin-bottom:10px}
+.tcard ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mut);font-size:14px}
+.form-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.note{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.note li{margin:0 0 10px;color:var(--mut);font-size:15px}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -30px rgba(11,77,71,.6)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,select,textarea{width:100%;font-family:'Tajawal';font-size:15px;padding:12px 14px;border:1px solid #dbe4e3;border-radius:13px;background:#fbfdfd;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g);background:#fff}
+.fld{margin-bottom:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#f6faf9;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:14px;color:var(--mut)}
+.chk input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.ok{display:none;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:16px;padding:18px;margin-bottom:16px;font-weight:700}
+.ok small{display:block;font-weight:500;margin-top:6px;color:#047857}
+.err{display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:11px;font-size:14px;font-weight:700;margin-bottom:12px}
+.faq{max-width:820px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700;font-family:'Cairo';list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+.band{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;text-align:center}
+.band h2{font-size:clamp(23px,3.6vw,33px)}
+.band p{color:#cdeae7;max-width:620px;margin:14px auto 22px}
+footer{background:#07302c;color:#9fc7c2;padding:48px 0 26px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-family:'Cairo';font-size:16px;margin-bottom:12px}
+footer a{display:block;padding:5px 0}footer a:hover{color:#fff}
+.fbot{border-top:1px solid #0f4a44;margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.panel{display:none;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line)}
+th{background:#f3f8f7;font-weight:700}
+@media(max-width:900px){.hgrid,.grid3,.grid2,.form-wrap,.fgrid{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.menu{display:none}.burger{display:block}.himg img{height:230px}.row{grid-template-columns:1fr}section{padding:48px 0}}
+</style>
+</head>
+<body>
+
+<div class="bar">النسخة التعريفية الرسمية لمبادرة جواز الميثاق — يرجى تأكيد الاطلاع من الطلاب وأولياء الأمور والمعلمين</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><i>ج</i> جواز الميثاق</a>
+    <nav class="menu">
+      <a href="#why">أهمية المبادرة</a>
+      <a href="#how">آلية العمل</a>
+      <a href="#tracks">المسارات</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#doc" class="btn btn-p" style="padding:10px 18px;font-size:15px">توثيق الاطلاع</a>
+    </nav>
+    <button class="burger" onclick="document.getElementById('mob').style.display=document.getElementById('mob').style.display==='block'?'none':'block'" aria-label="القائمة">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4d47" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mob" id="mob">
+    <a href="#why">أهمية المبادرة</a>
+    <a href="#how">آلية العمل</a>
+    <a href="#tracks">المسارات</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+    <a href="#doc" style="color:var(--g)">توثيق الاطلاع</a>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding-top:34px">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick">مبادرة مدرسية موثّقة • الصفوف 5 إلى 12</span>
+      <h1>جواز الميثاق: وثّق إنجاز الطالب خطوة بخطوة</h1>
+      <p class="lead">منصة تربوية تَرصُد نمو الطالب في السمات والهوية الوطنية والمهارات عبر 22 عنصرًا، بإثباتات يرفعها الطالب ويعتمدها المعلم، وتقرير تقدم واضح لولي الأمر.</p>
+      <div class="cta">
+        <a href="#doc" class="btn btn-p">تأكيد الاطلاع الآن</a>
+        <a href="#why" class="btn btn-o">لماذا هذه المبادرة؟</a>
+      </div>
+      <div class="proof"><span class="stars">★★★★★</span> <span id="visits">تم فتح الصفحة 0 مرة على هذا الجهاز</span></div>
+    </div>
+    <div class="himg">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="طلاب يعملون ضمن فريق داخل المدرسة">
+      <div class="float">
+        <span>نموذج تقدم طالب</span>
+        <b>50%</b>
+        <span>11 عنصرًا من 22 • الشهادة متاحة</span>
+        <div class="pbar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>3</b><span>مسارات رئيسية</span></div>
+    <div><b>22</b><span>عنصرًا للإنجاز</span></div>
+    <div><b>4</b><span>مستويات تدرّج</span></div>
+    <div><b>50%</b><span>حد استحقاق الشهادة</span></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>لماذا نحتاج جواز الميثاق؟</h2>
+      <p>لأن القيم والمهارات لا تُقاس بالامتحان وحده. الجواز يحوّل السلوك اليومي للطالب إلى سجل موثّق قابل للمتابعة والتقدير.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3>توثيق بدل الانطباع</h3>
+        <p>كل إنجاز يُسجَّل بوصف مكتوب من الطالب وإثبات مرفق، ويعتمده المعلم. لا تقدير عشوائي ولا ذاكرة شخصية.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>تقدم مرئي للطالب</h3>
+        <p>نسبة واضحة تتحرك مع كل إثبات مقبول، ومستوى يتدرج من مبتدئ إلى قائد، فيرى الطالب أثر جهده فورًا.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div>
+        <h3>شراكة ولي الأمر</h3>
+        <p>ولي الأمر يطّلع على المسارات والمستويات ومعايير القبول، فيدعم ابنه في المنزل بأنشطة مكمّلة لا منفصلة.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <h3>عمل أقل على المعلم</h3>
+        <p>مراجعة واحدة بثلاثة قرارات: قبول، طلب تعديل، أو رفض مع ملاحظة. ينتهي السجل الورقي والجداول المتفرقة.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg></div>
+        <h3>تقدير يستحقه الطالب</h3>
+        <p>شهادة إنجاز قابلة للطباعة عند بلوغ 50%، تُسلَّم في طابور الصباح أو حفل المدرسة كتتويج حقيقي للجهد.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>ترسيخ الهوية الوطنية</h3>
+        <p>تسعة عناصر مخصصة للانتماء والرموز والتراث والاستدامة والمواطنة الرقمية، بأنشطة عملية لا تلقين.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>آلية العمل في أربع خطوات</h2>
+      <p>دورة واحدة واضحة يكررها الطالب في كل عنصر حتى يكتمل جوازه.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>1. اختيار النشاط</h3><p>يفتح الطالب العنصر المطلوب ويختار نشاطًا من ثلاثة أنشطة مقترحة لكل عنصر.</p></div>
+      <div class="card"><h3>2. كتابة الإثبات</h3><p>يكتب وصفًا لا يقل عن 30 كلمة: ماذا فعل، وما دوره، وماذا تعلّم، مع ملف اختياري صورة أو PDF أو فيديو حتى 20 ميغابايت.</p></div>
+      <div class="card"><h3>3. مراجعة المعلم</h3><p>يراجع المعلم الإثبات ويختار: مقبول، يحتاج تعديلًا، أو مرفوض، مع ملاحظة توجيهية للطالب.</p></div>
+      <div class="card"><h3>4. احتساب التقدم</h3><p>يكتمل العنصر بإثبات مقبول واحد، وترتفع النسبة العامة تلقائيًا، وتُفتح الشهادة عند 50%.</p></div>
+    </div>
+    <div class="lvl">
+      <span class="chip">0 إثبات مقبول → <b>مبتدئ</b></span>
+      <span class="chip">1 مقبول → <b>ناشئ</b></span>
+      <span class="chip">2 مقبولان → <b>متقدم</b></span>
+      <span class="chip">3 فأكثر → <b>قائد</b></span>
+      <span class="chip">11 عنصرًا مكتملًا → <b>شهادة إنجاز</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>المسارات الثلاثة و22 عنصرًا</h2>
+      <p>موزعة لتغطي شخصية الطالب وانتماءه ومهاراته في آن واحد.</p>
+    </div>
+    <div class="grid3">
+      <article class="tcard">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="طلاب يتعاونون في مهمة صفية">
+        <div class="in">
+          <span class="tag">السمات • 6 عناصر</span>
+          <h3>بناء الشخصية</h3>
+          <ul><li>المسؤولية والاحترام</li><li>المثابرة والتعاون</li><li>النزاهة والمبادرة</li></ul>
+        </div>
+      </article>
+      <article class="tcard">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="مشهد وطني يعبر عن الانتماء للمكان">
+        <div class="in">
+          <span class="tag">الهوية الوطنية • 9 عناصر</span>
+          <h3>الانتماء والمسؤولية</h3>
+          <ul><li>الانتماء والرموز الوطنية</li><li>التاريخ والتراث وخدمة المجتمع</li><li>الاستدامة والمواطنة الرقمية</li></ul>
+        </div>
+      </article>
+      <article class="tcard">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="بيئة تعلم رقمية للمهارات">
+        <div class="in">
+          <span class="tag">المهارات • 7 عناصر</span>
+          <h3>مهارات المستقبل</h3>
+          <ul><li>التواصل والتفكير الناقد</li><li>حل المشكلات والإبداع</li><li>القيادة وإدارة الوقت والتعلم الذاتي</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="doc">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>توثيق الاطلاع والمشاركة</h2>
+      <p>يرجى تعبئة النموذج بعد قراءة محتوى الصفحة. يُستخدم السجل لإثبات إحاطة الطلاب وأولياء الأمور والمعلمين بالمبادرة.</p>
+    </div>
+    <div class="form-wrap">
+      <div class="note">
+        <h3 style="color:var(--g2);margin-bottom:12px">قبل التعبئة</h3>
+        <ul style="padding-inline-start:18px">
+          <li>الطالب يكتب اسمه الثلاثي وصفه الدراسي كما في السجل المدرسي.</li>
+          <li>ولي الأمر يكتب اسمه واسم الطالب في خانة الملاحظات.</li>
+          <li>المعلم يكتب المادة أو الصف الذي يشرف عليه.</li>
+          <li>التأكيد يعني الاطلاع على المسارات ومعايير القبول وشروط الشهادة.</li>
+          <li>تُحفظ البيانات على هذا الجهاز، وتُصدَّر من لوحة المعلم كملف CSV لأرشفتها.</li>
+        </ul>
+        <div class="chip" style="margin-top:16px">عدد التوثيقات المسجلة: <b id="cnt">0</b></div>
+      </div>
+
+      <form id="f" novalidate>
+        <div class="ok" id="ok"></div>
+        <div class="err" id="er"></div>
+        <div class="row">
+          <div class="fld"><label for="nm">الاسم الكامل</label><input id="nm" placeholder="مثال: محمد أحمد علي"></div>
+          <div class="fld"><label for="rl">الصفة</label>
+            <select id="rl"><option value="">اختر الصفة</option><option>طالب</option><option>ولي أمر</option><option>معلم</option><option>إداري</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="cl">الصف أو القسم</label><input id="cl" placeholder="مثال: 7/3"></div>
+          <div class="fld"><label for="ph">الجوال أو البريد</label><input id="ph" placeholder="للتواصل عند الحاجة"></div>
+        </div>
+        <div class="fld"><label for="ms">ملاحظة أو استفسار (اختياري)</label><textarea id="ms" rows="3" placeholder="اكتب ملاحظتك على المبادرة أو استفسارك"></textarea></div>
+        <div class="fld chk"><input type="checkbox" id="ag"><label for="ag" style="font-weight:500;margin:0">أقر بأنني اطّلعت على محتوى صفحة جواز الميثاق، وفهمت المسارات والمستويات وآلية قبول الإثباتات وشروط الحصول على الشهادة.</label></div>
+        <button type="submit" class="btn btn-p" style="width:100%">إرسال التوثيق</button>
+        <p style="font-size:13px;color:var(--mut);margin-top:12px;text-align:center">بعد الإرسال يمكنك نسخ نص التوثيق وإرساله للمعلم عبر واتساب أو البريد.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sec-h"><h2>أسئلة شائعة</h2><p>إجابات سريعة لأكثر ما يسأل عنه الطلاب وأولياء الأمور.</p></div>
+    <details open><summary>متى يُعتبر العنصر مكتملًا؟ <span>+</span></summary><p>عند قبول إثبات واحد على الأقل داخل العنصر من قبل المعلم. الإثبات قيد المراجعة أو المطلوب تعديله لا يُحتسب.</p></details>
+    <details><summary>كيف تُحسب النسبة العامة؟ <span>+</span></summary><p>عدد العناصر المكتملة مقسومًا على 22 مضروبًا في 100. إكمال 11 عنصرًا يعني 50%.</p></details>
+    <details><summary>ما الملفات المسموح رفعها؟ <span>+</span></summary><p>صور بصيغة JPG أو PNG أو WEBP، ومستندات PDF، ومقاطع MP4، بحد أقصى 20 ميغابايت للملف الواحد.</p></details>
+    <details><summary>هل يمكن إعادة إرسال إثبات مرفوض؟ <span>+</span></summary><p>نعم. يقرأ الطالب ملاحظة المعلم ثم يرفع إثباتًا جديدًا للنشاط نفسه دون أي قيد على عدد المحاولات.</p></details>
+    <details><summary>ماذا يستفيد ولي الأمر؟ <span>+</span></summary><p>يتابع مستوى ابنه في كل عنصر، ويعرف الأنشطة المقترحة ليدعمه في المنزل، ويستلم نسخة من الشهادة عند استحقاقها.</p></details>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>شارك الرابط مع صفك اليوم</h2>
+    <p>انسخ رابط هذه الصفحة وأرسله في مجموعة الصف ومجموعة أولياء الأمور، ثم تابع عدد التوثيقات من لوحة المعلم.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#doc" class="btn btn-w">توثيق الاطلاع</a>
+      <button class="btn btn-o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" onclick="copyLink()">نسخ رابط الصفحة</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px"><i>ج</i> جواز الميثاق</div>
+        <p>مبادرة مدرسية لتوثيق إنجازات الطلاب في السمات والهوية الوطنية والمهارات، بإشراف المعلمين وشراكة أولياء الأمور.</p>
+      </div>
+      <div><h4>روابط</h4><a href="#why">أهمية المبادرة</a><a href="#how">آلية العمل</a><a href="#tracks">المسارات</a><a href="#faq">الأسئلة الشائعة</a></div>
+      <div><h4>للمعلم</h4><a href="#doc">نموذج التوثيق</a><a href="#" onclick="togglePanel(event)">لوحة سجل التوثيقات</a><a href="mailto:teacher@school.edu">مراسلة منسق المبادرة</a></div>
+    </div>
+    <div class="panel" id="panel">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-p" style="padding:9px 16px;font-size:14px" onclick="exportCSV()">تصدير CSV</button>
+        <button class="btn btn-o" style="padding:9px 16px;font-size:14px" onclick="copyAll()">نسخ السجل</button>
+        <button class="btn btn-o" style="padding:9px 16px;font-size:14px;color:#b91c1c;border-color:#fecaca" onclick="clearAll()">مسح السجل</button>
+      </div>
+      <div id="tbl" style="color:#5b6b78"></div>
+    </div>
+    <div class="fbot"><span>© 2026 منصة جواز الميثاق — جميع الحقوق محفوظة للمدرسة.</span><span>الأرقام المعروضة في البطاقة التوضيحية نموذجية.</span></div>
+  </div>
+</footer>
+
+<script>
+var K='mithaq_ack',V='mithaq_visits';
+function recs(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+function save(r){localStorage.setItem(K,JSON.stringify(r));paint()}
+function paint(){
+  var r=recs();document.getElementById('cnt').textContent=r.length;
+  var t=document.getElementById('tbl');
+  if(!r.length){t.innerHTML='<p>لا توجد توثيقات مسجلة على هذا الجهاز بعد.</p>';return}
+  var h='<table><tr><th>#</th><th>الاسم</th><th>الصفة</th><th>الصف</th><th>التواصل</th><th>ملاحظة</th><th>التاريخ</th></tr>';
+  r.forEach(function(x,i){h+='<tr><td>'+(i+1)+'</td><td>'+x.n+'</td><td>'+x.r+'</td><td>'+x.c+'</td><td>'+x.p+'</td><td>'+(x.m||'-')+'</td><td>'+x.d+'</td></tr>'});
+  t.innerHTML=h+'</table>';
+}
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=nm.value.trim(),r=rl.value,c=cl.value.trim(),p=ph.value.trim(),m=ms.value.trim(),a=ag.checked;
+  var er=document.getElementById('er'),ok=document.getElementById('ok');ok.style.display='none';
+  if(!n||!r||!c){er.textContent='يرجى تعبئة الاسم والصفة والصف.';er.style.display='block';return}
+  if(!a){er.textContent='يرجى تأكيد الاطلاع قبل الإرسال.';er.style.display='block';return}
+  er.style.display='none';
+  var id='MTQ-'+Date.now().toString().slice(-6);
+  var d=new Date().toLocaleString('ar-AE');
+  var list=recs();list.unshift({id:id,n:n,r:r,c:c,p:p||'-',m:m,d:d});save(list);
+  ok.innerHTML='تم تسجيل التوثيق بنجاح. رقم التوثيق: '+id+'<small>'+n+' • '+r+' • '+c+' • '+d+'</small><small style="margin-top:8px"><a href="#" onclick="copyRec(\''+id+'\');return false" style="color:#047857;text-decoration:underline">نسخ نص التوثيق لإرساله للمعلم</a></small>';
+  ok.style.display='block';this.reset();ok.scrollIntoView({behavior:'smooth',block:'center'});
+});
+function copyRec(id){var x=recs().filter(function(v){return v.id===id})[0];if(!x)return;
+  cp('توثيق اطلاع على مبادرة جواز الميثاق\nرقم التوثيق: '+x.id+'\nالاسم: '+x.n+'\nالصفة: '+x.r+'\nالصف: '+x.c+'\nالتواصل: '+x.p+'\nالتاريخ: '+x.d,'تم نسخ نص التوثيق');}
+function copyAll(){var r=recs();if(!r.length)return alert('السجل فارغ');
+  cp(r.map(function(x,i){return (i+1)+'. '+x.n+' | '+x.r+' | '+x.c+' | '+x.p+' | '+x.d}).join('\n'),'تم نسخ السجل');}
+function copyLink(){cp(location.href,'تم نسخ الرابط');}
+function cp(t,msg){if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert(msg)},function(){prompt('انسخ يدويًا:',t)})}else{prompt('انسخ يدويًا:',t)}}
+function exportCSV(){var r=recs();if(!r.length)return alert('السجل فارغ');
+  var c='\ufeffرقم التوثيق,الاسم,الصفة,الصف,التواصل,ملاحظة,التاريخ\n'+r.map(function(x){return [x.id,x.n,x.r,x.c,x.p,(x.m||'').replace(/,/g,'،'),x.d].join(',')}).join('\n');
+  try{var b=new Blob([c],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mithaq-ack.csv';a.click()}catch(e){cp(c,'تعذّر التنزيل، تم نسخ البيانات')}}
+function clearAll(){if(confirm('سيتم مسح كل التوثيقات المحفوظة على هذا الجهاز. متابعة؟')){localStorage.removeItem(K);paint()}}
+function togglePanel(e){e.preventDefault();var p=document.getElementById('panel');p.style.display=p.style.display==='block'?'none':'block';p.scrollIntoView({behavior:'smooth'})}
+var v=(parseInt(localStorage.getItem(V)||'0',10)+1);localStorage.setItem(V,v);
+document.getElementById('visits').textContent='تم فتح الصفحة '+v+' مرة على هذا الجهاز';
+paint();
+</script>
+</body>
+</html>
