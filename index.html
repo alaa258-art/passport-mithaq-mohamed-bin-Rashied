@@ -423,7 +423,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   var d=new Date().toLocaleString(lang()==='en'?'en-GB':'ar-AE');
   var list=recs();list.unshift({id:id,n:n,r:r,c:c,p:p||'-',m:m,d:d});save(list);
   // لربط Google Sheets: فعّل السطر التالي وضع رابط exec الخاص بك
-   fetch('PUT_YOUR_EXEC_URL',{method:'POST',mode:'no-cors',body:JSON.stringify({id:id,n:n,r:r,c:c,p:p||'-',m:m})});
+   fetch('https://script.google.com/macros/s/AKfycbwYY3Kf8QWwNc7jCCUKeZBZc9n2veucAF7UNtbaRTl29xsip_HRKK_UPWQlAVm3Kpyb/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({id:id,n:n,r:r,c:c,p:p||'-',m:m})});
   ok.innerHTML=t.done+id+'<small>'+n+' • '+r+' • '+c+' • '+d+'</small><small style="margin-top:8px"><a href="#" onclick="copyRec(\''+id+'\');return false" style="color:#047857;text-decoration:underline">'+t.copy+'</a></small>';
   ok.style.display='block';this.reset();ok.scrollIntoView({behavior:'smooth',block:'center'});
 });
