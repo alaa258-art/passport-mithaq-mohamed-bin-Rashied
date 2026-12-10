@@ -513,6 +513,59 @@ textarea:focus{
 
 .fld{margin-bottom:14px}
 
+/* منطقة رفع الملف */
+.file-zone{
+  border:2px dashed #c5d6d4;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  background:#fbfdfd;
+  cursor:pointer;
+  transition:.2s
+}
+
+.file-zone:hover{
+  border-color:var(--g);
+  background:#f0f7f6
+}
+
+.file-zone svg{
+  color:var(--g);
+  margin:0 auto 6px
+}
+
+.file-zone .hint{
+  font-size:13px;
+  color:var(--mut);
+  margin-top:4px
+}
+
+.file-zone input[type=file]{display:none}
+
+.file-chosen{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:10px;
+  background:#eef6f5;
+  border:1px solid #cfe4e1;
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--g2)
+}
+
+.file-chosen button{
+  background:none;
+  border:0;
+  color:#b91c1c;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px
+}
+
 .chk{
   display:flex;
   gap:10px;
@@ -676,12 +729,9 @@ th{
   font-weight:700
 }
 
-/* التحكم في إظهار اللغة */
 [data-en]{display:none!important}
 body.en [data-ar]{display:none!important}
 body.en [data-en]{display:inline!important}
-
-/* العناصر التي تحتاج عرضًا كتليًا */
 body.en option[data-en-opt]{display:block!important}
 
 @media(max-width:900px){
@@ -1252,18 +1302,18 @@ body.en option[data-en-opt]{display:block!important}
           </li>
 
           <li>
-            <span data-ar>المعلم يكتب المادة أو الصف الذي يشرف عليه.</span>
-            <span data-en>Teachers should enter the subject or class they supervise.</span>
+            <span data-ar>المعلم يكتب المادة أو الصف الذي يشرف عليه، ويمكنه إرفاق وثيقة الجواز.</span>
+            <span data-en>Teachers should enter the subject or class they supervise, and may attach the passport document.</span>
           </li>
 
           <li>
-            <span data-ar>التأكيد يعني الاطلاع على المسارات ومعايير القبول وشروط الشهادة.</span>
-            <span data-en>Confirmation means that you have read the tracks, acceptance criteria and certificate requirements.</span>
+            <span data-ar>يمكن إرفاق ملف واحد: صورة أو PDF أو Word بحجم حتى 5 ميغابايت.</span>
+            <span data-en>One file may be attached: an image, a PDF or a Word file up to 5 MB.</span>
           </li>
 
           <li>
-            <span data-ar>يُرسل التوثيق إلى سجل المدرسة المركزي، وتُحفظ نسخة على هذا الجهاز.</span>
-            <span data-en>The confirmation is sent to the school's central record, with a copy saved on this device.</span>
+            <span data-ar>يُرسل التوثيق والمرفق إلى سجل المدرسة المركزي، وتُحفظ نسخة على هذا الجهاز.</span>
+            <span data-en>The confirmation and attachment are sent to the school's central record, with a copy saved on this device.</span>
           </li>
         </ul>
 
@@ -1356,6 +1406,46 @@ body.en option[data-en-opt]{display:block!important}
           ></textarea>
         </div>
 
+        <div class="fld">
+          <label>
+            <span data-ar>إرفاق وثيقة الجواز (اختياري — للمعلم)</span>
+            <span data-en>Attach the passport document (optional — for teachers)</span>
+          </label>
+
+          <label class="file-zone" for="file" id="fileZone">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <path d="M17 8l-5-5-5 5"/>
+              <path d="M12 3v12"/>
+            </svg>
+
+            <div style="font-weight:700;color:var(--g2)">
+              <span data-ar>اضغط هنا لاختيار ملف</span>
+              <span data-en>Click here to choose a file</span>
+            </div>
+
+            <div class="hint">
+              <span data-ar>صورة أو PDF أو Word • حتى 5 ميغابايت</span>
+              <span data-en>Image, PDF or Word • up to 5 MB</span>
+            </div>
+
+            <input
+              type="file"
+              id="file"
+              name="file"
+              accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            >
+          </label>
+
+          <div class="file-chosen" id="fileChosen">
+            <span id="fileName"></span>
+            <button type="button" onclick="clearFile()">
+              <span data-ar>إزالة</span>
+              <span data-en>Remove</span>
+            </button>
+          </div>
+        </div>
+
         <div class="fld chk">
           <input type="checkbox" id="ag" name="agreement">
 
@@ -1433,8 +1523,8 @@ body.en option[data-en-opt]{display:block!important}
       </summary>
 
       <p>
-        <span data-ar>صور بصيغة JPG أو PNG أو WEBP، ومستندات PDF، ومقاطع MP4، بحد أقصى 20 ميغابايت للملف الواحد.</span>
-        <span data-en>JPG, PNG or WEBP images, PDF documents and MP4 videos, up to 20 MB per file.</span>
+        <span data-ar>في نموذج التوثيق: صورة أو PDF أو Word حتى 5 ميغابايت. داخل المنصة الكاملة: JPG وPNG وWEBP وPDF وMP4 حتى 20 ميغابايت.</span>
+        <span data-en>In the confirmation form: an image, PDF or Word file up to 5 MB. Inside the full platform: JPG, PNG, WEBP, PDF and MP4 up to 20 MB.</span>
       </p>
     </details>
 
@@ -1607,7 +1697,10 @@ var K = 'mithaq_ack';
 var V = 'mithaq_visits';
 var L = 'mithaq_lang';
 
-var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwYY3Kf8QWwNc7jCCUKeZBZc9n2veucAF7UNtbaRTl29xsip_HRKK_UPWQlAVm3Kpyb/exec';
+var SHEETS_URL = 'https://script.google.com/macros/library/d/1BefjzXqm5KLwJCiL9PobnA167VfCO6FWNiTAOlvNlydX115d1-kvwvD5/2';
+
+var MAX_FILE_BYTES = 5 * 1024 * 1024;
+var selectedFile = null;
 
 var T = {
   ar: {
@@ -1617,11 +1710,16 @@ var T = {
     },
     fillreq: 'يرجى تعبئة الاسم والصفة والصف.',
     agree: 'يرجى تأكيد الاطلاع قبل الإرسال.',
-    sending: 'جارٍ إرسال التوثيق...',
+    filebig: 'حجم الملف يتجاوز 5 ميغابايت. يرجى اختيار ملف أصغر.',
+    filetype: 'نوع الملف غير مدعوم. المسموح: صورة أو PDF أو Word.',
+    sending: 'جارٍ الإرسال والرفع، يرجى الانتظار...',
     done: 'تم تسجيل التوثيق بنجاح. رقم التوثيق: ',
+    withfile: ' (مع المرفق)',
     copy: 'نسخ نص التوثيق لإرساله للمعلم',
     empty: 'لا توجد توثيقات مسجلة على هذا الجهاز بعد.',
-    th: ['#', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'التاريخ'],
+    th: ['#', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'المرفق', 'التاريخ'],
+    yes: 'نعم',
+    no: '-',
     rempty: 'السجل فارغ',
     copied: 'تم النسخ',
     link: 'تم نسخ الرابط',
@@ -1632,8 +1730,9 @@ var T = {
     rr: 'الصفة',
     rc: 'الصف',
     rp: 'التواصل',
+    rf: 'المرفق',
     rd: 'التاريخ',
-    ccol: ['رقم التوثيق', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'التاريخ']
+    ccol: ['رقم التوثيق', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'المرفق', 'التاريخ']
   },
 
   en: {
@@ -1643,11 +1742,16 @@ var T = {
     },
     fillreq: 'Please enter your name, role and grade or department.',
     agree: 'Please confirm that you have read the page before submitting.',
-    sending: 'Submitting confirmation...',
+    filebig: 'The file exceeds 5 MB. Please choose a smaller file.',
+    filetype: 'This file type is not supported. Allowed: image, PDF or Word.',
+    sending: 'Submitting and uploading, please wait...',
     done: 'Confirmation recorded successfully. Reference: ',
+    withfile: ' (with attachment)',
     copy: 'Copy the confirmation text to send to the teacher',
     empty: 'No confirmations have been saved on this device.',
-    th: ['#', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'Date'],
+    th: ['#', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'File', 'Date'],
+    yes: 'Yes',
+    no: '-',
     rempty: 'No records',
     copied: 'Copied',
     link: 'Page link copied',
@@ -1658,10 +1762,13 @@ var T = {
     rr: 'Role',
     rc: 'Grade',
     rp: 'Contact',
+    rf: 'Attachment',
     rd: 'Date',
-    ccol: ['Reference', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'Date']
+    ccol: ['Reference', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'File', 'Date']
   }
 };
+
+var ALLOWED_EXT = ['jpg','jpeg','png','webp','pdf','doc','docx'];
 
 function currentLanguage() {
   return document.body.classList.contains('en') ? 'en' : 'ar';
@@ -1728,6 +1835,85 @@ function closeMobileMenu() {
   }
 }
 
+function fileExtension(name) {
+  var parts = String(name || '').split('.');
+  return parts.length > 1 ? parts.pop().toLowerCase() : '';
+}
+
+var fileInput = document.getElementById('file');
+
+if (fileInput) {
+  fileInput.addEventListener('change', function() {
+    var translations = T[currentLanguage()];
+    var errorElement = document.getElementById('er');
+
+    errorElement.style.display = 'none';
+    selectedFile = null;
+
+    if (!this.files || !this.files.length) {
+      updateFileLabel();
+      return;
+    }
+
+    var file = this.files[0];
+
+    if (ALLOWED_EXT.indexOf(fileExtension(file.name)) === -1) {
+      errorElement.textContent = translations.filetype;
+      errorElement.style.display = 'block';
+      this.value = '';
+      updateFileLabel();
+      return;
+    }
+
+    if (file.size > MAX_FILE_BYTES) {
+      errorElement.textContent = translations.filebig;
+      errorElement.style.display = 'block';
+      this.value = '';
+      updateFileLabel();
+      return;
+    }
+
+    selectedFile = file;
+    updateFileLabel();
+  });
+}
+
+function updateFileLabel() {
+  var chosen = document.getElementById('fileChosen');
+  var nameElement = document.getElementById('fileName');
+
+  if (selectedFile) {
+    nameElement.textContent = selectedFile.name;
+    chosen.style.display = 'flex';
+  } else {
+    nameElement.textContent = '';
+    chosen.style.display = 'none';
+  }
+}
+
+function clearFile() {
+  selectedFile = null;
+
+  if (fileInput) {
+    fileInput.value = '';
+  }
+
+  updateFileLabel();
+}
+
+function readFileAsBase64(file) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function() {
+      resolve(reader.result);
+    };
+    reader.onerror = function() {
+      reject(reader.error);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function getRecords() {
   try {
     return JSON.parse(localStorage.getItem(K) || '[]');
@@ -1791,6 +1977,7 @@ function paint() {
     html += '<td>' + escapeHTML(record.c) + '</td>';
     html += '<td>' + escapeHTML(record.p) + '</td>';
     html += '<td>' + escapeHTML(record.m || '-') + '</td>';
+    html += '<td>' + escapeHTML(record.f ? translations.yes : translations.no) + '</td>';
     html += '<td>' + escapeHTML(record.d) + '</td>';
     html += '</tr>';
   });
@@ -1799,19 +1986,11 @@ function paint() {
   tableElement.innerHTML = html;
 }
 
-function sendToGoogleSheets(record) {
+function sendToGoogleSheets(payload) {
   return fetch(SHEETS_URL, {
     method: 'POST',
     mode: 'no-cors',
-    body: JSON.stringify({
-      id: record.id,
-      n: record.n,
-      r: record.r,
-      c: record.c,
-      p: record.p,
-      m: record.m,
-      lang: record.lang
-    })
+    body: JSON.stringify(payload)
   });
 }
 
@@ -1868,6 +2047,7 @@ if (form) {
       c: studentClass,
       p: contact || '-',
       m: message,
+      f: selectedFile ? selectedFile.name : '',
       d: date,
       lang: language
     };
@@ -1879,29 +2059,59 @@ if (form) {
     submitButton.disabled = true;
     submitButton.style.opacity = '.65';
 
-    sendToGoogleSheets(record)
-      .catch(function(error) {
-        console.warn('Google Sheets submission could not be confirmed.', error);
-      })
-      .finally(function() {
-        submitButton.disabled = false;
-        submitButton.style.opacity = '1';
-      });
+    var fileRef = selectedFile;
 
-    successElement.innerHTML =
-      escapeHTML(translations.done + reference) +
-      '<small>' +
-      escapeHTML(name + ' • ' + role + ' • ' + studentClass + ' • ' + date) +
-      '</small>' +
-      '<small style="margin-top:8px">' +
-      '<a href="#" onclick="copyRecord(\'' + reference + '\');return false" style="color:#047857;text-decoration:underline">' +
-      escapeHTML(translations.copy) +
-      '</a>' +
-      '</small>';
+    function finish() {
+      submitButton.disabled = false;
+      submitButton.style.opacity = '1';
 
-    successElement.style.display = 'block';
-    form.reset();
-    successElement.scrollIntoView({behavior:'smooth', block:'center'});
+      successElement.innerHTML =
+        escapeHTML(translations.done + reference + (fileRef ? translations.withfile : '')) +
+        '<small>' +
+        escapeHTML(name + ' • ' + role + ' • ' + studentClass + ' • ' + date) +
+        '</small>' +
+        '<small style="margin-top:8px">' +
+        '<a href="#" onclick="copyRecord(\'' + reference + '\');return false" style="color:#047857;text-decoration:underline">' +
+        escapeHTML(translations.copy) +
+        '</a>' +
+        '</small>';
+
+      successElement.style.display = 'block';
+      form.reset();
+      clearFile();
+      successElement.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    var payload = {
+      id: reference,
+      n: name,
+      r: role,
+      c: studentClass,
+      p: contact || '-',
+      m: message,
+      lang: language
+    };
+
+    if (fileRef) {
+      readFileAsBase64(fileRef)
+        .then(function(dataUrl) {
+          payload.fileName = fileRef.name;
+          payload.fileType = fileRef.type || 'application/octet-stream';
+          payload.fileData = dataUrl;
+          return sendToGoogleSheets(payload);
+        })
+        .catch(function(error) {
+          console.warn('File submission could not be confirmed.', error);
+          return sendToGoogleSheets(payload);
+        })
+        .finally(finish);
+    } else {
+      sendToGoogleSheets(payload)
+        .catch(function(error) {
+          console.warn('Submission could not be confirmed.', error);
+        })
+        .finally(finish);
+    }
   });
 }
 
@@ -1922,6 +2132,7 @@ function copyRecord(reference) {
     translations.rr + ': ' + record.r + '\n' +
     translations.rc + ': ' + record.c + '\n' +
     translations.rp + ': ' + record.p + '\n' +
+    translations.rf + ': ' + (record.f || translations.no) + '\n' +
     translations.rd + ': ' + record.d;
 
   copyText(text, translations.copied);
@@ -1942,6 +2153,7 @@ function copyAll() {
       record.r + ' | ' +
       record.c + ' | ' +
       record.p + ' | ' +
+      (record.f || '-') + ' | ' +
       record.d;
   }).join('\n');
 
@@ -1993,6 +2205,7 @@ function exportCSV() {
       record.c,
       record.p,
       record.m || '',
+      record.f || '',
       record.d
     ].map(csvCell).join(','));
   });
