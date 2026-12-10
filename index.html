@@ -3,74 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="منصة جواز الميثاق لتوثيق اطلاع الطلاب وأولياء الأمور والمعلمين على المبادرة">
+<meta name="description" content="منصة جواز الميثاق لتوثيق اطلاع الطلاب وأولياء الأمور والمعلمين">
 <title>منصة جواز الميثاق | Mithaq Passport</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --g:#0f766e;
-  --g2:#0b4d47;
+  --brand:#0f766e;
+  --brand-dark:#0b4d47;
   --gold:#c89b2f;
   --ink:#0f172a;
-  --mut:#5b6b78;
-  --bg:#f6faf9;
-  --line:#e5eceb
+  --muted:#5b6b78;
+  --background:#f6faf9;
+  --line:#e5eceb;
+  --danger:#b91c1c;
+  --success:#047857;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
-  font-family:'Tajawal',sans-serif;
-  color:var(--ink);
   background:#fff;
-  line-height:1.8
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  line-height:1.8;
 }
-body.en{font-family:'Inter',sans-serif}
 
-h1,h2,h3,.dsp{
+body.en{
+  font-family:'Inter',sans-serif;
+}
+
+h1,h2,h3,h4,.logo{
   font-family:'Cairo',sans-serif;
-  line-height:1.3
+  line-height:1.35;
 }
 
 body.en h1,
 body.en h2,
 body.en h3,
+body.en h4,
 body.en .logo{
-  font-family:'Poppins',sans-serif
-}
-
-img{
-  display:block;
-  max-width:100%;
-  object-fit:cover
+  font-family:'Poppins',sans-serif;
 }
 
 a{
+  color:inherit;
   text-decoration:none;
-  color:inherit
 }
 
 button,
 input,
 select,
 textarea{
-  font:inherit
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+img{
+  display:block;
+  max-width:100%;
+  object-fit:cover;
 }
 
 .wrap{
   max-width:1180px;
   margin:0 auto;
-  padding:0 20px
+  padding:0 20px;
 }
 
-.bar{
-  background:var(--g2);
+.announcement{
+  background:var(--brand-dark);
   color:#d7efec;
   font-size:13px;
+  padding:8px 16px;
   text-align:center;
-  padding:8px 16px
 }
 
 header{
@@ -78,706 +96,755 @@ header{
   top:0;
   z-index:50;
   background:rgba(255,255,255,.96);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
 }
 
 .nav{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
-  padding:12px 0
+  gap:18px;
+  padding:12px 0;
 }
 
 .logo{
   display:flex;
   align-items:center;
   gap:10px;
-  font-family:'Cairo',sans-serif;
+  color:var(--brand-dark);
+  font-size:18px;
   font-weight:900;
-  color:var(--g2);
-  font-size:18px
 }
 
-.logo i{
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  background:var(--g);
-  color:#fff;
+.logo-icon{
   display:grid;
   place-items:center;
-  font-size:20px;
-  font-style:normal
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:var(--brand);
+  color:#fff;
+  font-style:normal;
 }
 
 .menu{
   display:flex;
   align-items:center;
-  gap:4px
+  gap:4px;
 }
 
 .menu a{
-  padding:8px 12px;
+  padding:8px 11px;
   border-radius:10px;
+  color:var(--muted);
+  font-size:14px;
   font-weight:700;
-  font-size:15px;
-  color:var(--mut)
 }
 
 .menu a:hover{
-  background:#f1f6f5;
-  color:var(--g)
+  background:#f0f7f6;
+  color:var(--brand);
 }
-
-.lang{
-  background:#fff;
-  border:1.5px solid var(--g);
-  color:var(--g);
-  border-radius:10px;
-  padding:8px 14px;
-  font-weight:700;
-  cursor:pointer;
-  font-family:inherit;
-  font-size:14px;
-  white-space:nowrap
-}
-
-.lang:hover{background:#f0f7f6}
 
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
+  min-height:46px;
+  padding:11px 20px;
   border:0;
-  cursor:pointer;
-  font-family:inherit;
+  border-radius:13px;
   font-weight:700;
-  font-size:16px;
-  padding:13px 22px;
-  border-radius:14px;
-  transition:.2s
+  transition:.2s;
 }
 
-.btn-p{
-  background:var(--g);
-  color:#fff
+.btn-primary{
+  background:var(--brand);
+  color:#fff;
 }
 
-.btn-p:hover{background:var(--g2)}
+.btn-primary:hover{
+  background:var(--brand-dark);
+}
 
-.btn-o{
+.btn-outline{
   background:#fff;
-  color:var(--g);
-  border:1.5px solid var(--g)
+  color:var(--brand);
+  border:1.5px solid var(--brand);
 }
 
-.btn-o:hover{background:#f0f7f6}
+.btn-outline:hover{
+  background:#f0f7f6;
+}
 
-.btn-w{
+.lang-button{
+  min-height:40px;
+  padding:7px 13px;
+  border:1.5px solid var(--brand);
+  border-radius:10px;
   background:#fff;
-  color:var(--g2)
+  color:var(--brand);
+  font-size:14px;
+  font-weight:700;
 }
 
-.burger{
+.mobile-button{
   display:none;
-  background:none;
+  padding:9px;
   border:1px solid var(--line);
   border-radius:10px;
-  padding:9px;
-  cursor:pointer
+  background:#fff;
 }
 
-.mob{
+.mobile-menu{
   display:none;
+  padding:8px 20px 14px;
   border-top:1px solid var(--line);
-  padding:10px 0
 }
 
-.mob a{
+.mobile-menu a,
+.mobile-menu button{
   display:block;
-  padding:11px 20px;
-  font-weight:700
+  width:100%;
+  padding:10px 0;
+  border:0;
+  background:none;
+  color:var(--brand-dark);
+  text-align:start;
+  font-weight:700;
 }
 
 .hero{
-  background:linear-gradient(160deg,#f0f7f6,#fff 60%);
-  padding:34px 0 46px
+  padding:40px 0 52px;
+  background:linear-gradient(155deg,#eef7f6,#fff 63%);
 }
 
-.hgrid{
+.hero-grid{
   display:grid;
   grid-template-columns:1.05fr .95fr;
+  align-items:center;
   gap:38px;
-  align-items:center
 }
 
-.kick{
+.eyebrow{
   display:inline-block;
-  background:#fff;
-  border:1px solid var(--line);
-  color:var(--gold);
-  font-weight:700;
-  font-size:14px;
+  margin-bottom:14px;
   padding:6px 14px;
+  border:1px solid var(--line);
   border-radius:999px;
-  margin-bottom:14px
+  background:#fff;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:700;
 }
 
 .hero h1{
-  font-size:clamp(28px,5vw,48px);
-  color:var(--g2)
+  color:var(--brand-dark);
+  font-size:clamp(29px,5vw,49px);
 }
 
-.hero p.lead{
-  color:var(--mut);
+.hero-copy{
+  max-width:590px;
+  margin:16px 0 23px;
+  color:var(--muted);
   font-size:17px;
-  margin:16px 0 22px;
-  max-width:560px
 }
 
-.cta{
+.actions{
   display:flex;
   flex-wrap:wrap;
-  gap:12px
+  gap:12px;
 }
 
 .proof{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:18px;
+  margin-top:17px;
+  color:var(--muted);
   font-size:14px;
-  color:var(--mut);
-  font-weight:700
+  font-weight:700;
 }
 
 .stars{
   color:var(--gold);
-  letter-spacing:2px
+  letter-spacing:2px;
 }
 
-.himg{
+.hero-image{
   position:relative;
-  border-radius:26px;
   overflow:hidden;
-  box-shadow:0 24px 50px -24px rgba(11,77,71,.45)
+  border-radius:26px;
+  box-shadow:0 25px 55px -28px rgba(11,77,71,.65);
 }
 
-.himg img{
+.hero-image img{
   width:100%;
-  height:360px
+  height:360px;
 }
 
-.float{
+.progress-card{
   position:absolute;
-  inset-inline-start:16px;
   bottom:16px;
+  inset-inline-start:16px;
+  min-width:210px;
+  padding:15px 17px;
+  border-radius:17px;
   background:#fff;
-  border-radius:18px;
-  padding:14px 16px;
-  box-shadow:0 14px 30px -14px rgba(0,0,0,.3);
-  min-width:190px
+  box-shadow:0 15px 32px -18px rgba(0,0,0,.4);
 }
 
-.float b{
+.progress-card strong{
+  display:block;
+  color:var(--brand);
   font-family:'Cairo',sans-serif;
-  font-size:26px;
-  color:var(--g)
+  font-size:27px;
 }
 
-body.en .float b{font-family:'Poppins',sans-serif}
-
-.float span{
+.progress-card small{
   display:block;
-  font-size:13px;
-  color:var(--mut)
+  color:var(--muted);
 }
 
-.pbar{
+.progress-bar{
   height:7px;
-  background:#e8efee;
-  border-radius:99px;
   margin-top:8px;
-  overflow:hidden
+  overflow:hidden;
+  border-radius:99px;
+  background:#e7efee;
 }
 
-.pbar i{
+.progress-bar span{
   display:block;
-  height:100%;
   width:50%;
+  height:100%;
   background:var(--gold);
-  border-radius:99px
 }
 
-.strip{
-  background:var(--g2);
-  color:#fff
+.stats{
+  background:var(--brand-dark);
+  color:#fff;
 }
 
-.strip .wrap{
+.stats-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:18px;
+  gap:15px;
   padding:22px 20px;
-  text-align:center
-}
-
-.strip b{
-  display:block;
-  font-family:'Cairo',sans-serif;
-  font-size:26px
-}
-
-body.en .strip b{font-family:'Poppins',sans-serif}
-
-.strip span{
-  font-size:13px;
-  color:#a9d6d1
-}
-
-section{padding:64px 0}
-
-.sec-h{
   text-align:center;
-  max-width:680px;
-  margin:0 auto 38px
 }
 
-.sec-h h2{
-  font-size:clamp(23px,3.6vw,34px);
-  color:var(--g2)
+.stat strong{
+  display:block;
+  font-size:26px;
 }
 
-.sec-h p{
-  color:var(--mut);
-  margin-top:12px
+.stat span{
+  color:#a9d6d1;
+  font-size:13px;
 }
 
-.grid3{
+section{
+  padding:64px 0;
+}
+
+.alt{
+  background:var(--background);
+}
+
+.section-heading{
+  max-width:720px;
+  margin:0 auto 36px;
+  text-align:center;
+}
+
+.section-heading h2{
+  color:var(--brand-dark);
+  font-size:clamp(24px,3.7vw,35px);
+}
+
+.section-heading p{
+  margin-top:11px;
+  color:var(--muted);
+}
+
+.grid-3{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:20px
+  gap:20px;
 }
 
-.grid2{
+.grid-2{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
 }
 
 .card{
-  background:#fff;
+  padding:24px;
   border:1px solid var(--line);
   border-radius:20px;
-  padding:24px
+  background:#fff;
+}
+
+.card-icon{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  margin-bottom:14px;
+  border-radius:14px;
+  background:#edf6f5;
+  color:var(--brand);
 }
 
 .card h3{
-  font-size:19px;
   margin-bottom:8px;
-  color:var(--g2)
+  color:var(--brand-dark);
+  font-size:19px;
 }
 
 .card p{
-  color:var(--mut);
-  font-size:15px
+  color:var(--muted);
+  font-size:15px;
 }
 
-.ic{
-  width:46px;
-  height:46px;
-  border-radius:14px;
-  background:#eef6f5;
-  color:var(--g);
-  display:grid;
-  place-items:center;
-  margin-bottom:14px
-}
-
-.alt{background:var(--bg)}
-
-.lvl{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:18px;
-  justify-content:center
-}
-
-.chip{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:8px 16px;
-  font-weight:700;
-  font-size:14px
-}
-
-.chip b{color:var(--g)}
-
-.tcard{
-  border-radius:20px;
+.track{
   overflow:hidden;
   border:1px solid var(--line);
-  background:#fff
+  border-radius:20px;
+  background:#fff;
 }
 
-.tcard img{
+.track img{
   width:100%;
-  height:170px
+  height:180px;
 }
 
-.tcard .in{padding:20px}
+.track-body{
+  padding:20px;
+}
 
 .tag{
   display:inline-block;
-  background:#eef6f5;
-  color:var(--g);
-  font-weight:700;
-  font-size:13px;
+  margin-bottom:9px;
   padding:5px 12px;
-  border-radius:99px;
-  margin-bottom:10px
+  border-radius:999px;
+  background:#edf6f5;
+  color:var(--brand);
+  font-size:13px;
+  font-weight:700;
 }
 
-.tcard ul{
-  margin:12px 0 0;
-  padding-inline-start:18px;
-  color:var(--mut);
-  font-size:14px
+.track ul{
+  margin-top:10px;
+  padding-inline-start:20px;
+  color:var(--muted);
+  font-size:14px;
 }
 
-.form-wrap{
+.levels{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:20px;
+}
+
+.level{
+  padding:8px 15px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  font-size:14px;
+  font-weight:700;
+}
+
+.level strong{
+  color:var(--brand);
+}
+
+.form-layout{
   display:grid;
-  grid-template-columns:1fr 1.15fr;
+  grid-template-columns:.9fr 1.1fr;
+  align-items:start;
   gap:26px;
-  align-items:start
 }
 
-.note{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:24px
-}
-
-.note li{
-  margin:0 0 10px;
-  color:var(--mut);
-  font-size:15px
-}
-
+.info-box,
 form{
-  background:#fff;
+  padding:25px;
   border:1px solid var(--line);
-  border-radius:22px;
-  padding:26px;
-  box-shadow:0 18px 40px -30px rgba(11,77,71,.6)
+  border-radius:21px;
+  background:#fff;
 }
 
-.row{
+.info-box h3{
+  margin-bottom:12px;
+  color:var(--brand-dark);
+}
+
+.info-box ul{
+  padding-inline-start:20px;
+}
+
+.info-box li{
+  margin-bottom:9px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.local-count{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.local-count strong{
+  color:var(--brand);
+}
+
+.form-row{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.field{
+  margin-bottom:14px;
 }
 
 label{
   display:block;
-  font-weight:700;
+  margin-bottom:6px;
   font-size:14px;
-  margin:0 0 6px
+  font-weight:700;
 }
 
 input,
 select,
 textarea{
   width:100%;
-  font-family:inherit;
-  font-size:15px;
   padding:12px 14px;
-  border:1px solid #dbe4e3;
-  border-radius:13px;
+  border:1px solid #d7e2e1;
+  border-radius:12px;
+  outline:none;
   background:#fbfdfd;
-  outline:none
 }
 
 input:focus,
 select:focus,
 textarea:focus{
-  border-color:var(--g);
-  background:#fff
+  border-color:var(--brand);
+  background:#fff;
 }
 
-.fld{margin-bottom:14px}
-
-/* منطقة رفع الملف */
-.file-zone{
-  border:2px dashed #c5d6d4;
-  border-radius:14px;
-  padding:18px;
-  text-align:center;
-  background:#fbfdfd;
-  cursor:pointer;
-  transition:.2s
-}
-
-.file-zone:hover{
-  border-color:var(--g);
-  background:#f0f7f6
-}
-
-.file-zone svg{
-  color:var(--g);
-  margin:0 auto 6px
-}
-
-.file-zone .hint{
-  font-size:13px;
-  color:var(--mut);
-  margin-top:4px
-}
-
-.file-zone input[type=file]{display:none}
-
-.file-chosen{
+.teacher-file{
   display:none;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:10px;
-  background:#eef6f5;
-  border:1px solid #cfe4e1;
-  border-radius:12px;
-  padding:10px 14px;
-  font-size:14px;
-  font-weight:700;
-  color:var(--g2)
+  margin-bottom:14px;
+  padding:16px;
+  border:2px dashed #bdd1ce;
+  border-radius:15px;
+  background:#f9fcfc;
 }
 
-.file-chosen button{
-  background:none;
-  border:0;
-  color:#b91c1c;
-  cursor:pointer;
-  font-weight:700;
-  font-size:14px
+.teacher-file.show{
+  display:block;
 }
 
-.chk{
+.teacher-file-title{
+  color:var(--brand-dark);
+  font-weight:700;
+}
+
+.teacher-file-note{
+  margin:5px 0 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.file-name{
+  display:none;
+  margin-top:9px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:#edf6f5;
+  color:var(--brand-dark);
+  font-size:13px;
+  font-weight:700;
+}
+
+.checkbox{
   display:flex;
-  gap:10px;
   align-items:flex-start;
-  background:#f6faf9;
-  border:1px solid var(--line);
-  border-radius:14px;
+  gap:10px;
+  margin-bottom:14px;
   padding:13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#f6faf9;
+  color:var(--muted);
   font-size:14px;
-  color:var(--mut)
 }
 
-.chk input{
+.checkbox input{
+  flex:0 0 auto;
   width:18px;
   height:18px;
   margin-top:3px;
-  flex:0 0 auto
 }
 
-.ok{
-  display:none;
-  background:#ecfdf5;
-  border:1px solid #a7f3d0;
-  color:#065f46;
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:16px;
-  font-weight:700
-}
-
-.ok small{
-  display:block;
+.checkbox label{
+  margin:0;
   font-weight:500;
-  margin-top:6px;
-  color:#047857
 }
 
-.err{
+.message{
   display:none;
-  background:#fef2f2;
-  border:1px solid #fecaca;
-  color:#b91c1c;
-  border-radius:12px;
-  padding:11px;
+  margin-bottom:14px;
+  padding:14px;
+  border-radius:13px;
   font-size:14px;
   font-weight:700;
-  margin-bottom:12px
+}
+
+.message-success{
+  border:1px solid #a7f3d0;
+  background:#ecfdf5;
+  color:#065f46;
+}
+
+.message-error{
+  border:1px solid #fecaca;
+  background:#fef2f2;
+  color:#b91c1c;
+}
+
+.message-warning{
+  border:1px solid #fde68a;
+  background:#fffbeb;
+  color:#92400e;
+}
+
+.submit-button{
+  width:100%;
+}
+
+.submit-button:disabled{
+  cursor:wait;
+  opacity:.65;
 }
 
 .faq{
-  max-width:820px;
-  margin:0 auto
+  max-width:850px;
+  margin:0 auto;
 }
 
 details{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
+  margin-bottom:12px;
   padding:16px 20px;
-  margin-bottom:12px
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fff;
 }
 
-details summary{
-  cursor:pointer;
-  font-weight:700;
-  font-family:'Cairo',sans-serif;
-  list-style:none;
+summary{
   display:flex;
   justify-content:space-between;
-  gap:12px
+  gap:12px;
+  cursor:pointer;
+  color:var(--brand-dark);
+  font-weight:700;
+  list-style:none;
 }
 
-body.en details summary{font-family:'Poppins',sans-serif}
-
-details summary::-webkit-details-marker{display:none}
+summary::-webkit-details-marker{
+  display:none;
+}
 
 details p{
-  color:var(--mut);
-  margin-top:10px;
-  font-size:15px
+  margin-top:9px;
+  color:var(--muted);
+  font-size:15px;
 }
 
-.band{
-  background:linear-gradient(135deg,var(--g2),var(--g));
+.callout{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
   color:#fff;
-  text-align:center
+  text-align:center;
 }
 
-.band h2{font-size:clamp(23px,3.6vw,33px)}
+.callout h2{
+  font-size:clamp(24px,3.5vw,34px);
+}
 
-.band p{
+.callout p{
+  max-width:640px;
+  margin:13px auto 20px;
   color:#cdeae7;
-  max-width:620px;
-  margin:14px auto 22px
 }
 
 footer{
+  padding:45px 0 25px;
   background:#07302c;
-  color:#9fc7c2;
-  padding:48px 0 26px;
-  font-size:14px
+  color:#a6cbc7;
+  font-size:14px;
 }
 
-.fgrid{
+.footer-grid{
   display:grid;
   grid-template-columns:1.4fr 1fr 1fr;
-  gap:28px
+  gap:28px;
 }
 
 footer h4{
+  margin-bottom:10px;
   color:#fff;
-  font-family:'Cairo',sans-serif;
-  font-size:16px;
-  margin-bottom:12px
 }
-
-body.en footer h4{font-family:'Poppins',sans-serif}
 
 footer a{
   display:block;
-  padding:5px 0
+  padding:4px 0;
 }
 
-footer a:hover{color:#fff}
+footer a:hover{
+  color:#fff;
+}
 
-.fbot{
-  border-top:1px solid #0f4a44;
-  margin-top:28px;
-  padding-top:18px;
+.footer-bottom{
   display:flex;
   flex-wrap:wrap;
+  justify-content:space-between;
   gap:10px;
-  justify-content:space-between
+  margin-top:25px;
+  padding-top:17px;
+  border-top:1px solid #0f4a44;
 }
 
-.panel{
+.local-panel{
   display:none;
-  margin-top:20px;
+  margin-top:22px;
+  padding:18px;
+  overflow:auto;
+  border-radius:16px;
   background:#fff;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:20px;
-  overflow:auto
+  color:var(--ink);
 }
 
-table{
+.local-panel.show{
+  display:block;
+}
+
+.local-panel table{
   width:100%;
+  min-width:700px;
   border-collapse:collapse;
   font-size:13px;
-  min-width:620px
 }
 
-th,td{
+.local-panel th,
+.local-panel td{
+  padding:8px;
+  border-bottom:1px solid var(--line);
   text-align:start;
-  padding:9px;
-  border-bottom:1px solid var(--line)
 }
 
-th{
-  background:#f3f8f7;
-  font-weight:700
+.local-panel th{
+  background:#eef6f5;
 }
 
-[data-en]{display:none!important}
-body.en [data-ar]{display:none!important}
-body.en [data-en]{display:inline!important}
-body.en option[data-en-opt]{display:block!important}
+[data-en]{
+  display:none!important;
+}
+
+body.en [data-ar]{
+  display:none!important;
+}
+
+body.en [data-en]{
+  display:inline!important;
+}
 
 @media(max-width:900px){
-  .hgrid,
-  .grid3,
-  .grid2,
-  .form-wrap,
-  .fgrid{
-    grid-template-columns:1fr
+  .menu{
+    display:none;
   }
 
-  .strip .wrap{grid-template-columns:1fr 1fr}
-  .menu{display:none}
-  .burger{display:block}
-  .himg img{height:230px}
-  .row{grid-template-columns:1fr}
-  section{padding:48px 0}
+  .mobile-button{
+    display:block;
+  }
+
+  .hero-grid,
+  .grid-3,
+  .grid-2,
+  .form-layout,
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-image img{
+    height:250px;
+  }
+
+  .form-row{
+    grid-template-columns:1fr;
+  }
+
+  section{
+    padding:49px 0;
+  }
 }
 
-@media(max-width:480px){
-  .wrap{padding:0 16px}
-  .strip .wrap{gap:10px}
-  .strip b{font-size:22px}
-  .strip span{font-size:12px}
-  .float{inset-inline-start:10px;bottom:10px}
-  form{padding:20px}
+@media(max-width:520px){
+  .wrap{
+    padding:0 16px;
+  }
+
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero{
+    padding-top:28px;
+  }
+
+  .hero h1{
+    font-size:31px;
+  }
+
+  .progress-card{
+    min-width:190px;
+    inset-inline-start:10px;
+    bottom:10px;
+  }
+
+  form,
+  .info-box{
+    padding:20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="bar">
-  <span data-ar>النسخة التعريفية الرسمية لمبادرة جواز الميثاق — يرجى تأكيد الاطلاع من الطلاب وأولياء الأمور والمعلمين</span>
-  <span data-en>Official overview of the Mithaq Passport initiative — students, parents and teachers are kindly asked to confirm they have read it</span>
+<div class="announcement">
+  <span data-ar>النسخة التعريفية الرسمية لمبادرة جواز الميثاق — يرجى توثيق الاطلاع</span>
+  <span data-en>Official Mithaq Passport initiative overview — please confirm that you have read it</span>
 </div>
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo">
-      <i>ج</i>
+    <a class="logo" href="#top">
+      <i class="logo-icon">ج</i>
       <span data-ar>جواز الميثاق</span>
       <span data-en>Mithaq Passport</span>
     </a>
 
-    <nav class="menu" aria-label="Main navigation">
+    <nav class="menu">
       <a href="#why">
         <span data-ar>أهمية المبادرة</span>
         <span data-en>Why it matters</span>
@@ -798,25 +865,25 @@ body.en option[data-en-opt]{display:block!important}
         <span data-en>FAQ</span>
       </a>
 
-      <a href="#doc" class="btn btn-p" style="padding:10px 18px;font-size:15px">
+      <a class="btn btn-primary" href="#documentation" style="min-height:40px;padding:8px 15px">
         <span data-ar>توثيق الاطلاع</span>
         <span data-en>Confirm</span>
       </a>
 
-      <button type="button" class="lang" onclick="toggleLang()">
+      <button class="lang-button" type="button" onclick="toggleLanguage()">
         <span data-ar>English</span>
         <span data-en>العربية</span>
       </button>
     </nav>
 
-    <button type="button" class="burger" onclick="toggleMobileMenu()" aria-label="فتح القائمة" id="burgerButton">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4d47" stroke-width="2" aria-hidden="true">
+    <button class="mobile-button" type="button" onclick="toggleMobileMenu()" aria-label="القائمة">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4d47" stroke-width="2">
         <path d="M3 6h18M3 12h18M3 18h18"/>
       </svg>
     </button>
   </div>
 
-  <div class="mob" id="mob">
+  <div class="mobile-menu" id="mobileMenu">
     <a href="#why" onclick="closeMobileMenu()">
       <span data-ar>أهمية المبادرة</span>
       <span data-en>Why it matters</span>
@@ -832,50 +899,45 @@ body.en option[data-en-opt]{display:block!important}
       <span data-en>Tracks</span>
     </a>
 
-    <a href="#faq" onclick="closeMobileMenu()">
-      <span data-ar>الأسئلة الشائعة</span>
-      <span data-en>FAQ</span>
-    </a>
-
-    <a href="#doc" style="color:var(--g)" onclick="closeMobileMenu()">
+    <a href="#documentation" onclick="closeMobileMenu()">
       <span data-ar>توثيق الاطلاع</span>
       <span data-en>Confirm reading</span>
     </a>
 
-    <a href="#" style="color:var(--g)" onclick="toggleLang();closeMobileMenu();return false">
+    <button type="button" onclick="toggleLanguage();closeMobileMenu()">
       <span data-ar>English</span>
       <span data-en>العربية</span>
-    </a>
+    </button>
   </div>
 </header>
 
 <main>
 
 <section class="hero" id="top">
-  <div class="wrap hgrid">
+  <div class="wrap hero-grid">
     <div>
-      <span class="kick">
-        <span data-ar>مبادرة مدرسية موثّقة • الصفوف 5 إلى 12</span>
+      <span class="eyebrow">
+        <span data-ar>مبادرة مدرسية موثقة • الصفوف 5 إلى 12</span>
         <span data-en>Documented school initiative • Grades 5 to 12</span>
       </span>
 
       <h1>
-        <span data-ar>جواز الميثاق: وثّق إنجاز الطالب خطوة بخطوة</span>
-        <span data-en>Mithaq Passport: document the student's growth, step by step</span>
+        <span data-ar>جواز الميثاق: توثيق نمو الطالب خطوة بخطوة</span>
+        <span data-en>Mithaq Passport: documenting student growth step by step</span>
       </h1>
 
-      <p class="lead">
-        <span data-ar>منصة تربوية تَرصُد نمو الطالب في السمات والهوية الوطنية والمهارات عبر 22 عنصرًا، بإثباتات يرفعها الطالب ويعتمدها المعلم، وتقرير تقدم واضح لولي الأمر.</span>
-        <span data-en>An educational platform that tracks student growth across Character, National Identity and Skills through 22 elements, with evidence submitted by the student, approved by the teacher, and clear progress for parents.</span>
+      <p class="hero-copy">
+        <span data-ar>منصة تربوية تتابع نمو الطالب في السمات والهوية الوطنية والمهارات عبر 22 عنصرًا، بإثباتات يراجعها المعلم وتقدم واضح لولي الأمر.</span>
+        <span data-en>An educational initiative that tracks student growth across character, national identity and skills through 22 documented elements.</span>
       </p>
 
-      <div class="cta">
-        <a href="#doc" class="btn btn-p">
+      <div class="actions">
+        <a class="btn btn-primary" href="#documentation">
           <span data-ar>تأكيد الاطلاع الآن</span>
           <span data-en>Confirm reading now</span>
         </a>
 
-        <a href="#why" class="btn btn-o">
+        <a class="btn btn-outline" href="#why">
           <span data-ar>لماذا هذه المبادرة؟</span>
           <span data-en>Why this initiative?</span>
         </a>
@@ -887,46 +949,50 @@ body.en option[data-en-opt]{display:block!important}
       </div>
     </div>
 
-    <div class="himg">
-      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="Students working together">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="طلاب يعملون معًا">
 
-      <div class="float">
-        <span data-ar>نموذج تقدم طالب</span>
-        <span data-en>Sample student progress</span>
+      <div class="progress-card">
+        <small>
+          <span data-ar>نموذج تقدم طالب</span>
+          <span data-en>Sample student progress</span>
+        </small>
 
-        <b>50%</b>
+        <strong>50%</strong>
 
-        <span data-ar>11 عنصرًا من 22 • الشهادة متاحة</span>
-        <span data-en>11 of 22 elements • Certificate unlocked</span>
+        <small>
+          <span data-ar>11 عنصرًا من 22 • الشهادة متاحة</span>
+          <span data-en>11 of 22 elements • Certificate available</span>
+        </small>
 
-        <div class="pbar"><i></i></div>
+        <div class="progress-bar"><span></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap">
-    <div>
-      <b>3</b>
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat">
+      <strong>3</strong>
       <span data-ar>مسارات رئيسية</span>
       <span data-en>Main tracks</span>
     </div>
 
-    <div>
-      <b>22</b>
+    <div class="stat">
+      <strong>22</strong>
       <span data-ar>عنصرًا للإنجاز</span>
       <span data-en>Elements</span>
     </div>
 
-    <div>
-      <b>4</b>
-      <span data-ar>مستويات تدرّج</span>
+    <div class="stat">
+      <strong>4</strong>
+      <span data-ar>مستويات تدرج</span>
       <span data-en>Progress levels</span>
     </div>
 
-    <div>
-      <b>50%</b>
+    <div class="stat">
+      <strong>50%</strong>
       <span data-ar>حد استحقاق الشهادة</span>
       <span data-en>Certificate threshold</span>
     </div>
@@ -935,224 +1001,132 @@ body.en option[data-en-opt]{display:block!important}
 
 <section id="why">
   <div class="wrap">
-    <div class="sec-h">
+    <div class="section-heading">
       <h2>
         <span data-ar>لماذا نحتاج جواز الميثاق؟</span>
         <span data-en>Why we need the Mithaq Passport</span>
       </h2>
 
       <p>
-        <span data-ar>لأن القيم والمهارات لا تُقاس بالامتحان وحده. الجواز يحوّل السلوك اليومي للطالب إلى سجل موثّق قابل للمتابعة والتقدير.</span>
-        <span data-en>Because values and skills cannot be measured by exams alone. The passport turns a student's daily behaviour into a documented record that can be tracked and recognised.</span>
+        <span data-ar>لأن القيم والمهارات لا تقاس بالاختبارات وحدها. يحول الجواز السلوك والإنجاز إلى سجل واضح وقابل للمتابعة.</span>
+        <span data-en>Values and skills cannot be measured by exams alone. The passport turns achievement into a clear record that can be tracked.</span>
       </p>
     </div>
 
-    <div class="grid3">
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-          </svg>
-        </div>
-
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">✓</div>
         <h3>
           <span data-ar>توثيق بدل الانطباع</span>
           <span data-en>Evidence, not impressions</span>
         </h3>
-
         <p>
-          <span data-ar>كل إنجاز يُسجَّل بوصف مكتوب من الطالب وإثبات مرفق، ويعتمده المعلم. لا تقدير عشوائي ولا ذاكرة شخصية.</span>
-          <span data-en>Every achievement is logged with a written description and attached proof, then approved by the teacher. No guesswork and no reliance on memory.</span>
+          <span data-ar>يسجل الطالب ما أنجزه مع إثبات، ثم يراجعه المعلم وفق معايير واضحة.</span>
+          <span data-en>Students record achievements with evidence, which teachers review against clear criteria.</span>
         </p>
-      </div>
+      </article>
 
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 3v18h18"/>
-            <path d="M7 15l4-4 3 3 5-6"/>
-          </svg>
-        </div>
-
+      <article class="card">
+        <div class="card-icon">↗</div>
         <h3>
-          <span data-ar>تقدم مرئي للطالب</span>
-          <span data-en>Visible student progress</span>
+          <span data-ar>تقدم مرئي</span>
+          <span data-en>Visible progress</span>
         </h3>
-
         <p>
-          <span data-ar>نسبة واضحة تتحرك مع كل إثبات مقبول، ومستوى يتدرج من مبتدئ إلى قائد، فيرى الطالب أثر جهده فورًا.</span>
-          <span data-en>A clear percentage grows with every accepted submission, while the level progresses from Beginner to Leader.</span>
+          <span data-ar>تزداد نسبة التقدم مع كل عنصر مكتمل، فيرى الطالب أثر جهده بوضوح.</span>
+          <span data-en>Progress increases with every completed element, helping students see the result of their effort.</span>
         </p>
-      </div>
+      </article>
 
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
-          </svg>
-        </div>
-
+      <article class="card">
+        <div class="card-icon">◎</div>
         <h3>
           <span data-ar>شراكة ولي الأمر</span>
           <span data-en>Parent partnership</span>
         </h3>
-
         <p>
-          <span data-ar>ولي الأمر يطّلع على المسارات والمستويات ومعايير القبول، فيدعم ابنه في المنزل بأنشطة مكمّلة لا منفصلة.</span>
-          <span data-en>Parents can understand the tracks, levels and acceptance criteria, then support their child with complementary activities at home.</span>
+          <span data-ar>يتعرف ولي الأمر إلى المسارات والمعايير ويدعم الطالب بأنشطة مكملة في المنزل.</span>
+          <span data-en>Parents understand the tracks and criteria and support students with complementary activities.</span>
         </p>
-      </div>
-
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-          </svg>
-        </div>
-
-        <h3>
-          <span data-ar>عمل أقل على المعلم</span>
-          <span data-en>Less administrative work</span>
-        </h3>
-
-        <p>
-          <span data-ar>مراجعة واحدة بثلاثة قرارات: قبول، طلب تعديل، أو رفض مع ملاحظة. ينتهي السجل الورقي والجداول المتفرقة.</span>
-          <span data-en>Each submission receives one of three decisions: accepted, revision requested, or rejected with a note.</span>
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="8" r="6"/>
-            <path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/>
-          </svg>
-        </div>
-
-        <h3>
-          <span data-ar>تقدير يستحقه الطالب</span>
-          <span data-en>Recognition students earn</span>
-        </h3>
-
-        <p>
-          <span data-ar>شهادة إنجاز قابلة للطباعة عند بلوغ 50%، تُسلَّم في طابور الصباح أو حفل المدرسة كتتويج حقيقي للجهد.</span>
-          <span data-en>A printable achievement certificate becomes available at 50% and can be presented during assembly or a school event.</span>
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="ic">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-        </div>
-
-        <h3>
-          <span data-ar>ترسيخ الهوية الوطنية</span>
-          <span data-en>Strengthening national identity</span>
-        </h3>
-
-        <p>
-          <span data-ar>تسعة عناصر مخصصة للانتماء والرموز والتراث والاستدامة والمواطنة الرقمية، بأنشطة عملية لا تلقين.</span>
-          <span data-en>Nine elements cover belonging, national symbols, heritage, sustainability and digital citizenship through practical activities.</span>
-        </p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="alt" id="how">
   <div class="wrap">
-    <div class="sec-h">
+    <div class="section-heading">
       <h2>
         <span data-ar>آلية العمل في أربع خطوات</span>
         <span data-en>How it works in four steps</span>
       </h2>
-
-      <p>
-        <span data-ar>دورة واحدة واضحة يكررها الطالب في كل عنصر حتى يكتمل جوازه.</span>
-        <span data-en>One clear process that students repeat for each element until their passport is complete.</span>
-      </p>
     </div>
 
-    <div class="grid2">
-      <div class="card">
+    <div class="grid-2">
+      <article class="card">
         <h3>
           <span data-ar>1. اختيار النشاط</span>
           <span data-en>1. Choose an activity</span>
         </h3>
-
         <p>
-          <span data-ar>يفتح الطالب العنصر المطلوب ويختار نشاطًا من ثلاثة أنشطة مقترحة لكل عنصر.</span>
-          <span data-en>The student opens the required element and chooses one of three suggested activities.</span>
+          <span data-ar>يختار الطالب نشاطًا مناسبًا من الأنشطة المقترحة للعنصر.</span>
+          <span data-en>The student chooses a suitable activity for the selected element.</span>
         </p>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <h3>
           <span data-ar>2. كتابة الإثبات</span>
           <span data-en>2. Write the evidence</span>
         </h3>
-
         <p>
-          <span data-ar>يكتب وصفًا لا يقل عن 30 كلمة: ماذا فعل، وما دوره، وماذا تعلّم، مع ملف اختياري صورة أو PDF أو فيديو حتى 20 ميغابايت.</span>
-          <span data-en>The student writes at least 30 words explaining what they did, their role and what they learned, with an optional image, PDF or MP4 file up to 20 MB.</span>
+          <span data-ar>يكتب وصفًا لا يقل عن 30 كلمة يوضح ما فعله وما تعلمه.</span>
+          <span data-en>The student writes at least 30 words explaining what they did and learned.</span>
         </p>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <h3>
           <span data-ar>3. مراجعة المعلم</span>
           <span data-en>3. Teacher review</span>
         </h3>
-
         <p>
-          <span data-ar>يراجع المعلم الإثبات ويختار: مقبول، يحتاج تعديلًا، أو مرفوض، مع ملاحظة توجيهية للطالب.</span>
-          <span data-en>The teacher reviews the submission and selects accepted, needs revision or rejected, with a helpful note for the student.</span>
+          <span data-ar>يقبل المعلم الإثبات أو يطلب تعديله أو يرفضه مع ملاحظة توجيهية.</span>
+          <span data-en>The teacher accepts the evidence, requests a revision or rejects it with guidance.</span>
         </p>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <h3>
           <span data-ar>4. احتساب التقدم</span>
           <span data-en>4. Progress updates</span>
         </h3>
-
         <p>
-          <span data-ar>يكتمل العنصر بإثبات مقبول واحد، وترتفع النسبة العامة تلقائيًا، وتُفتح الشهادة عند 50%.</span>
-          <span data-en>One accepted submission completes an element, the overall percentage increases automatically, and the certificate unlocks at 50%.</span>
+          <span data-ar>يكتمل العنصر بإثبات مقبول، وتتاح الشهادة عند إكمال 11 عنصرًا.</span>
+          <span data-en>One accepted submission completes an element, and the certificate unlocks after 11 elements.</span>
         </p>
-      </div>
+      </article>
     </div>
 
-    <div class="lvl">
-      <span class="chip">
-        <span data-ar>0 إثبات مقبول → <b>مبتدئ</b></span>
-        <span data-en>0 accepted → <b>Beginner</b></span>
+    <div class="levels">
+      <span class="level">
+        <span data-ar>0 مقبول: <strong>مبتدئ</strong></span>
+        <span data-en>0 accepted: <strong>Beginner</strong></span>
       </span>
 
-      <span class="chip">
-        <span data-ar>1 مقبول → <b>ناشئ</b></span>
-        <span data-en>1 accepted → <b>Emerging</b></span>
+      <span class="level">
+        <span data-ar>1 مقبول: <strong>ناشئ</strong></span>
+        <span data-en>1 accepted: <strong>Emerging</strong></span>
       </span>
 
-      <span class="chip">
-        <span data-ar>2 مقبولان → <b>متقدم</b></span>
-        <span data-en>2 accepted → <b>Advanced</b></span>
+      <span class="level">
+        <span data-ar>2 مقبولان: <strong>متقدم</strong></span>
+        <span data-en>2 accepted: <strong>Advanced</strong></span>
       </span>
 
-      <span class="chip">
-        <span data-ar>3 فأكثر → <b>قائد</b></span>
-        <span data-en>3+ accepted → <b>Leader</b></span>
-      </span>
-
-      <span class="chip">
-        <span data-ar>11 عنصرًا مكتملًا → <b>شهادة إنجاز</b></span>
-        <span data-en>11 completed elements → <b>Certificate</b></span>
+      <span class="level">
+        <span data-ar>3 فأكثر: <strong>قائد</strong></span>
+        <span data-en>3+ accepted: <strong>Leader</strong></span>
       </span>
     </div>
   </div>
@@ -1160,33 +1134,25 @@ body.en option[data-en-opt]{display:block!important}
 
 <section id="tracks">
   <div class="wrap">
-    <div class="sec-h">
+    <div class="section-heading">
       <h2>
         <span data-ar>المسارات الثلاثة و22 عنصرًا</span>
         <span data-en>Three tracks and 22 elements</span>
       </h2>
-
-      <p>
-        <span data-ar>موزعة لتغطي شخصية الطالب وانتماءه ومهاراته في آن واحد.</span>
-        <span data-en>Designed to cover student character, national belonging and future skills together.</span>
-      </p>
     </div>
 
-    <div class="grid3">
-      <article class="tcard">
-        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="Students collaborating">
-
-        <div class="in">
+    <div class="grid-3">
+      <article class="track">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="السمات">
+        <div class="track-body">
           <span class="tag">
             <span data-ar>السمات • 6 عناصر</span>
             <span data-en>Character • 6 elements</span>
           </span>
-
           <h3>
             <span data-ar>بناء الشخصية</span>
             <span data-en>Building character</span>
           </h3>
-
           <ul>
             <li>
               <span data-ar>المسؤولية والاحترام</span>
@@ -1204,20 +1170,17 @@ body.en option[data-en-opt]{display:block!important}
         </div>
       </article>
 
-      <article class="tcard">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="National belonging">
-
-        <div class="in">
+      <article class="track">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="الهوية الوطنية">
+        <div class="track-body">
           <span class="tag">
             <span data-ar>الهوية الوطنية • 9 عناصر</span>
             <span data-en>National Identity • 9 elements</span>
           </span>
-
           <h3>
             <span data-ar>الانتماء والمسؤولية</span>
             <span data-en>Belonging and responsibility</span>
           </h3>
-
           <ul>
             <li>
               <span data-ar>الانتماء والرموز الوطنية</span>
@@ -1235,20 +1198,17 @@ body.en option[data-en-opt]{display:block!important}
         </div>
       </article>
 
-      <article class="tcard">
-        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Digital learning skills">
-
-        <div class="in">
+      <article class="track">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="المهارات">
+        <div class="track-body">
           <span class="tag">
             <span data-ar>المهارات • 7 عناصر</span>
             <span data-en>Skills • 7 elements</span>
           </span>
-
           <h3>
             <span data-ar>مهارات المستقبل</span>
             <span data-en>Future skills</span>
           </h3>
-
           <ul>
             <li>
               <span data-ar>التواصل والتفكير الناقد</span>
@@ -1269,201 +1229,160 @@ body.en option[data-en-opt]{display:block!important}
   </div>
 </section>
 
-<section class="alt" id="doc">
+<section class="alt" id="documentation">
   <div class="wrap">
-    <div class="sec-h">
+    <div class="section-heading">
       <h2>
         <span data-ar>توثيق الاطلاع والمشاركة</span>
         <span data-en>Confirm reading and participation</span>
       </h2>
-
       <p>
-        <span data-ar>يرجى تعبئة النموذج بعد قراءة محتوى الصفحة. يُستخدم السجل لإثبات إحاطة الطلاب وأولياء الأمور والمعلمين بالمبادرة.</span>
-        <span data-en>Please complete the form after reading the page. The record confirms that students, parents and teachers have been informed about the initiative.</span>
+        <span data-ar>تُرسل البيانات إلى سجل المدرسة المركزي. يظهر حقل المرفق عند اختيار صفة معلم.</span>
+        <span data-en>Details are sent to the central school record. The attachment field appears when Teacher is selected.</span>
       </p>
     </div>
 
-    <div class="form-wrap">
-      <div class="note">
-        <h3 style="color:var(--g2);margin-bottom:12px">
-          <span data-ar>قبل التعبئة</span>
-          <span data-en>Before completing the form</span>
+    <div class="form-layout">
+      <aside class="info-box">
+        <h3>
+          <span data-ar>تعليمات مهمة</span>
+          <span data-en>Important instructions</span>
         </h3>
 
-        <ul style="padding-inline-start:18px">
+        <ul>
           <li>
-            <span data-ar>الطالب يكتب اسمه الثلاثي وصفه الدراسي كما في السجل المدرسي.</span>
-            <span data-en>Students should enter their full name and grade as recorded by the school.</span>
+            <span data-ar>اكتب الاسم الكامل والصف أو القسم بدقة.</span>
+            <span data-en>Enter the full name and grade or department accurately.</span>
           </li>
-
           <li>
-            <span data-ar>ولي الأمر يكتب اسمه واسم الطالب في خانة الملاحظات.</span>
-            <span data-en>Parents should enter their name and the student's name in the notes field.</span>
+            <span data-ar>يمكن للمعلم إرفاق صورة أو PDF أو Word.</span>
+            <span data-en>Teachers may attach an image, PDF or Word file.</span>
           </li>
-
           <li>
-            <span data-ar>المعلم يكتب المادة أو الصف الذي يشرف عليه، ويمكنه إرفاق وثيقة الجواز.</span>
-            <span data-en>Teachers should enter the subject or class they supervise, and may attach the passport document.</span>
+            <span data-ar>الحد الأقصى للمرفق 2 ميغابايت.</span>
+            <span data-en>The maximum attachment size is 2 MB.</span>
           </li>
-
           <li>
-            <span data-ar>يمكن إرفاق ملف واحد: صورة أو PDF أو Word بحجم حتى 5 ميغابايت.</span>
-            <span data-en>One file may be attached: an image, a PDF or a Word file up to 5 MB.</span>
-          </li>
-
-          <li>
-            <span data-ar>يُرسل التوثيق والمرفق إلى سجل المدرسة المركزي، وتُحفظ نسخة على هذا الجهاز.</span>
-            <span data-en>The confirmation and attachment are sent to the school's central record, with a copy saved on this device.</span>
+            <span data-ar>يظهر التوثيق أولًا، ثم يضاف رابط المرفق إلى العمود الثامن.</span>
+            <span data-en>The record appears first, then the attachment link is added to column eight.</span>
           </li>
         </ul>
 
-        <div class="chip" style="margin-top:16px">
-          <span data-ar>التوثيقات المحفوظة على هذا الجهاز:</span>
-          <span data-en>Records saved on this device:</span>
-          <b id="cnt">0</b>
+        <div class="local-count">
+          <span data-ar>المحفوظ على هذا الجهاز:</span>
+          <span data-en>Saved on this device:</span>
+          <strong id="localCount">0</strong>
         </div>
-      </div>
+      </aside>
 
-      <form id="f" novalidate>
-        <div class="ok" id="ok" role="status"></div>
-        <div class="err" id="er" role="alert"></div>
+      <form id="confirmationForm" novalidate>
+        <div class="message message-success" id="successMessage"></div>
+        <div class="message message-error" id="errorMessage"></div>
+        <div class="message message-warning" id="warningMessage"></div>
 
-        <div class="row">
-          <div class="fld">
-            <label for="nm">
+        <div class="form-row">
+          <div class="field">
+            <label for="fullName">
               <span data-ar>الاسم الكامل</span>
               <span data-en>Full name</span>
             </label>
-
             <input
-              id="nm"
-              name="fullName"
+              id="fullName"
+              type="text"
               autocomplete="name"
-              data-ar-ph="مثال: محمد أحمد علي"
-              data-en-ph="e.g. Mohammed Ahmed Ali"
+              data-ar-placeholder="مثال: محمد أحمد علي"
+              data-en-placeholder="e.g. Mohammed Ahmed Ali"
             >
           </div>
 
-          <div class="fld">
-            <label for="rl">
+          <div class="field">
+            <label for="role">
               <span data-ar>الصفة</span>
               <span data-en>Role</span>
             </label>
-
-            <select id="rl" name="role">
+            <select id="role">
               <option value="" id="rolePlaceholder">اختر الصفة</option>
-              <option value="طالب" data-ar-opt="طالب" data-en-opt="Student">طالب</option>
-              <option value="ولي أمر" data-ar-opt="ولي أمر" data-en-opt="Parent">ولي أمر</option>
-              <option value="معلم" data-ar-opt="معلم" data-en-opt="Teacher">معلم</option>
-              <option value="إداري" data-ar-opt="إداري" data-en-opt="Administrator">إداري</option>
+              <option value="student" data-ar-label="طالب" data-en-label="Student">طالب</option>
+              <option value="parent" data-ar-label="ولي أمر" data-en-label="Parent">ولي أمر</option>
+              <option value="teacher" data-ar-label="معلم" data-en-label="Teacher">معلم</option>
+              <option value="admin" data-ar-label="إداري" data-en-label="Administrator">إداري</option>
             </select>
           </div>
         </div>
 
-        <div class="row">
-          <div class="fld">
-            <label for="cl">
+        <div class="form-row">
+          <div class="field">
+            <label for="grade">
               <span data-ar>الصف أو القسم</span>
               <span data-en>Grade or department</span>
             </label>
-
             <input
-              id="cl"
-              name="grade"
-              data-ar-ph="مثال: 7/3"
-              data-en-ph="e.g. 7/3"
+              id="grade"
+              type="text"
+              data-ar-placeholder="مثال: 7/3 أو قسم اللغة العربية"
+              data-en-placeholder="e.g. 7/3 or Arabic Department"
             >
           </div>
 
-          <div class="fld">
-            <label for="ph">
+          <div class="field">
+            <label for="contact">
               <span data-ar>الجوال أو البريد</span>
               <span data-en>Phone or email</span>
             </label>
-
             <input
-              id="ph"
-              name="contact"
-              autocomplete="email"
-              data-ar-ph="للتواصل عند الحاجة"
-              data-en-ph="For contact if needed"
+              id="contact"
+              type="text"
+              data-ar-placeholder="للتواصل عند الحاجة"
+              data-en-placeholder="For contact if needed"
             >
           </div>
         </div>
 
-        <div class="fld">
-          <label for="ms">
+        <div class="field">
+          <label for="note">
             <span data-ar>ملاحظة أو استفسار (اختياري)</span>
             <span data-en>Note or question (optional)</span>
           </label>
-
           <textarea
-            id="ms"
-            name="message"
+            id="note"
             rows="3"
-            data-ar-ph="اكتب ملاحظتك على المبادرة أو استفسارك"
-            data-en-ph="Write your note or question about the initiative"
+            data-ar-placeholder="اكتب ملاحظتك هنا"
+            data-en-placeholder="Write your note here"
           ></textarea>
         </div>
 
-        <div class="fld">
-          <label>
-            <span data-ar>إرفاق وثيقة الجواز (اختياري — للمعلم)</span>
-            <span data-en>Attach the passport document (optional — for teachers)</span>
-          </label>
-
-          <label class="file-zone" for="file" id="fileZone">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-              <path d="M17 8l-5-5-5 5"/>
-              <path d="M12 3v12"/>
-            </svg>
-
-            <div style="font-weight:700;color:var(--g2)">
-              <span data-ar>اضغط هنا لاختيار ملف</span>
-              <span data-en>Click here to choose a file</span>
-            </div>
-
-            <div class="hint">
-              <span data-ar>صورة أو PDF أو Word • حتى 5 ميغابايت</span>
-              <span data-en>Image, PDF or Word • up to 5 MB</span>
-            </div>
-
-            <input
-              type="file"
-              id="file"
-              name="file"
-              accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            >
-          </label>
-
-          <div class="file-chosen" id="fileChosen">
-            <span id="fileName"></span>
-            <button type="button" onclick="clearFile()">
-              <span data-ar>إزالة</span>
-              <span data-en>Remove</span>
-            </button>
+        <div class="teacher-file" id="teacherFileBox">
+          <div class="teacher-file-title">
+            <span data-ar>إرفاق وثيقة الجواز للمعلم</span>
+            <span data-en>Attach the passport document</span>
           </div>
+
+          <div class="teacher-file-note">
+            <span data-ar>صورة أو PDF أو Word، بحد أقصى 2 ميغابايت.</span>
+            <span data-en>Image, PDF or Word, up to 2 MB.</span>
+          </div>
+
+          <input
+            id="attachment"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/jpeg,image/png,image/webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          >
+
+          <div class="file-name" id="fileName"></div>
         </div>
 
-        <div class="fld chk">
-          <input type="checkbox" id="ag" name="agreement">
-
-          <label for="ag" style="font-weight:500;margin:0">
-            <span data-ar>أقر بأنني اطّلعت على محتوى صفحة جواز الميثاق، وفهمت المسارات والمستويات وآلية قبول الإثباتات وشروط الحصول على الشهادة.</span>
-            <span data-en>I confirm that I have read the Mithaq Passport page and understood the tracks, levels, evidence acceptance process and certificate requirements.</span>
+        <div class="checkbox">
+          <input id="agreement" type="checkbox">
+          <label for="agreement">
+            <span data-ar>أقر بأنني اطلعت على محتوى مبادرة جواز الميثاق وفهمت مساراتها ومستوياتها وآلية التوثيق.</span>
+            <span data-en>I confirm that I have read and understood the Mithaq Passport initiative, its tracks, levels and documentation process.</span>
           </label>
         </div>
 
-        <button type="submit" class="btn btn-p" style="width:100%" id="submitButton">
+        <button class="btn btn-primary submit-button" id="submitButton" type="submit">
           <span data-ar>إرسال التوثيق</span>
           <span data-en>Submit confirmation</span>
         </button>
-
-        <p style="font-size:13px;color:var(--mut);margin-top:12px;text-align:center">
-          <span data-ar>بعد الإرسال يمكنك نسخ نص التوثيق وإرساله للمعلم عبر واتساب أو البريد.</span>
-          <span data-en>After submitting, you can copy the confirmation text and send it to the teacher by WhatsApp or email.</span>
-        </p>
       </form>
     </div>
   </div>
@@ -1471,118 +1390,67 @@ body.en option[data-en-opt]{display:block!important}
 
 <section id="faq">
   <div class="wrap faq">
-    <div class="sec-h">
+    <div class="section-heading">
       <h2>
-        <span data-ar>أسئلة شائعة</span>
+        <span data-ar>الأسئلة الشائعة</span>
         <span data-en>Frequently asked questions</span>
       </h2>
-
-      <p>
-        <span data-ar>إجابات سريعة لأكثر ما يسأل عنه الطلاب وأولياء الأمور.</span>
-        <span data-en>Quick answers to common questions from students and parents.</span>
-      </p>
     </div>
 
     <details open>
       <summary>
-        <span>
-          <span data-ar>متى يُعتبر العنصر مكتملًا؟</span>
-          <span data-en>When is an element complete?</span>
-        </span>
+        <span data-ar>متى يعتبر العنصر مكتملًا؟</span>
+        <span data-en>When is an element complete?</span>
         <span>+</span>
       </summary>
-
       <p>
-        <span data-ar>عند قبول إثبات واحد على الأقل داخل العنصر من قبل المعلم. الإثبات قيد المراجعة أو المطلوب تعديله لا يُحتسب.</span>
-        <span data-en>An element is complete when the teacher accepts at least one submission for it. Submissions under review or requiring revision do not count.</span>
+        <span data-ar>يعتبر العنصر مكتملًا عند قبول المعلم إثباتًا واحدًا على الأقل.</span>
+        <span data-en>An element is complete when the teacher accepts at least one submission.</span>
       </p>
     </details>
 
     <details>
       <summary>
-        <span>
-          <span data-ar>كيف تُحسب النسبة العامة؟</span>
-          <span data-en>How is overall progress calculated?</span>
-        </span>
+        <span data-ar>كيف تحسب نسبة التقدم؟</span>
+        <span data-en>How is progress calculated?</span>
         <span>+</span>
       </summary>
-
       <p>
-        <span data-ar>عدد العناصر المكتملة مقسومًا على 22 مضروبًا في 100. إكمال 11 عنصرًا يعني 50%.</span>
-        <span data-en>The number of completed elements is divided by 22 and multiplied by 100. Completing 11 elements equals 50%.</span>
+        <span data-ar>عدد العناصر المكتملة مقسومًا على 22 ومضروبًا في 100.</span>
+        <span data-en>Completed elements divided by 22, multiplied by 100.</span>
       </p>
     </details>
 
     <details>
       <summary>
-        <span>
-          <span data-ar>ما الملفات المسموح رفعها؟</span>
-          <span data-en>Which files can be uploaded?</span>
-        </span>
+        <span data-ar>أين يحفظ ملف المعلم؟</span>
+        <span data-en>Where is the teacher's file stored?</span>
         <span>+</span>
       </summary>
-
       <p>
-        <span data-ar>في نموذج التوثيق: صورة أو PDF أو Word حتى 5 ميغابايت. داخل المنصة الكاملة: JPG وPNG وWEBP وPDF وMP4 حتى 20 ميغابايت.</span>
-        <span data-en>In the confirmation form: an image, PDF or Word file up to 5 MB. Inside the full platform: JPG, PNG, WEBP, PDF and MP4 up to 20 MB.</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>
-        <span>
-          <span data-ar>هل يمكن إعادة إرسال إثبات مرفوض؟</span>
-          <span data-en>Can a rejected submission be sent again?</span>
-        </span>
-        <span>+</span>
-      </summary>
-
-      <p>
-        <span data-ar>نعم. يقرأ الطالب ملاحظة المعلم ثم يرفع إثباتًا جديدًا للنشاط نفسه دون أي قيد على عدد المحاولات.</span>
-        <span data-en>Yes. The student reads the teacher's note and submits new evidence for the same activity, with no limit on the number of attempts.</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>
-        <span>
-          <span data-ar>ماذا يستفيد ولي الأمر؟</span>
-          <span data-en>How do parents benefit?</span>
-        </span>
-        <span>+</span>
-      </summary>
-
-      <p>
-        <span data-ar>يتابع مستوى ابنه في كل عنصر، ويعرف الأنشطة المقترحة ليدعمه في المنزل، ويستلم نسخة من الشهادة عند استحقاقها.</span>
-        <span data-en>Parents can follow their child's level in every element, understand suggested activities and receive a copy of the certificate when it is earned.</span>
+        <span data-ar>يحفظ في مجلد Google Drive باسم «توثيق جواز الميثاق»، ويوضع رابطه في عمود المرفق داخل الجدول.</span>
+        <span data-en>It is stored in the “توثيق جواز الميثاق” Google Drive folder, and its link is added to the attachment column.</span>
       </p>
     </details>
   </div>
 </section>
 
-<section class="band">
+<section class="callout">
   <div class="wrap">
     <h2>
-      <span data-ar>شارك الرابط مع صفك اليوم</span>
-      <span data-en>Share the link with your class today</span>
+      <span data-ar>شارك رابط المبادرة مع مجتمع المدرسة</span>
+      <span data-en>Share the initiative with the school community</span>
     </h2>
 
     <p>
-      <span data-ar>انسخ رابط هذه الصفحة وأرسله في مجموعة الصف ومجموعة أولياء الأمور، ثم تابع التوثيقات من سجل المدرسة.</span>
-      <span data-en>Copy this page link and share it with the class and parents' groups, then monitor confirmations in the school record.</span>
+      <span data-ar>أرسل الرابط إلى الطلاب وأولياء الأمور والمعلمين، ثم تابع التوثيقات من جدول Google Sheets.</span>
+      <span data-en>Send the link to students, parents and teachers, then monitor confirmations in Google Sheets.</span>
     </p>
 
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="#doc" class="btn btn-w">
-        <span data-ar>توثيق الاطلاع</span>
-        <span data-en>Confirm reading</span>
-      </a>
-
-      <button type="button" class="btn btn-o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" onclick="copyLink()">
-        <span data-ar>نسخ رابط الصفحة</span>
-        <span data-en>Copy page link</span>
-      </button>
-    </div>
+    <button class="btn btn-outline" type="button" onclick="copyPageLink()">
+      <span data-ar>نسخ رابط الصفحة</span>
+      <span data-en>Copy page link</span>
+    </button>
   </div>
 </section>
 
@@ -1590,17 +1458,17 @@ body.en option[data-en-opt]{display:block!important}
 
 <footer>
   <div class="wrap">
-    <div class="fgrid">
+    <div class="footer-grid">
       <div>
-        <div class="logo" style="color:#fff;margin-bottom:12px">
-          <i>ج</i>
+        <div class="logo" style="color:#fff;margin-bottom:10px">
+          <i class="logo-icon">ج</i>
           <span data-ar>جواز الميثاق</span>
           <span data-en>Mithaq Passport</span>
         </div>
 
         <p>
-          <span data-ar>مبادرة مدرسية لتوثيق إنجازات الطلاب في السمات والهوية الوطنية والمهارات، بإشراف المعلمين وشراكة أولياء الأمور.</span>
-          <span data-en>A school initiative documenting student achievement in Character, National Identity and Skills, led by teachers in partnership with parents.</span>
+          <span data-ar>مبادرة مدرسية لتوثيق نمو الطلاب في السمات والهوية الوطنية والمهارات.</span>
+          <span data-en>A school initiative documenting student growth in character, national identity and skills.</span>
         </p>
       </div>
 
@@ -1624,58 +1492,31 @@ body.en option[data-en-opt]{display:block!important}
           <span data-ar>المسارات</span>
           <span data-en>Tracks</span>
         </a>
-
-        <a href="#faq">
-          <span data-ar>الأسئلة الشائعة</span>
-          <span data-en>FAQ</span>
-        </a>
       </div>
 
       <div>
         <h4>
-          <span data-ar>للمعلم</span>
-          <span data-en>For teachers</span>
+          <span data-ar>السجل المحلي</span>
+          <span data-en>Local records</span>
         </h4>
 
-        <a href="#doc">
-          <span data-ar>نموذج التوثيق</span>
-          <span data-en>Confirmation form</span>
+        <a href="#" onclick="toggleLocalPanel(event)">
+          <span data-ar>عرض توثيقات هذا الجهاز</span>
+          <span data-en>View records on this device</span>
         </a>
 
-        <a href="#" onclick="togglePanel(event)">
-          <span data-ar>سجل هذا الجهاز</span>
-          <span data-en>Records on this device</span>
-        </a>
-
-        <a href="mailto:teacher@school.edu">
-          <span data-ar>مراسلة منسق المبادرة</span>
-          <span data-en>Email the coordinator</span>
+        <a href="#" onclick="exportLocalCSV(event)">
+          <span data-ar>تصدير CSV محلي</span>
+          <span data-en>Export local CSV</span>
         </a>
       </div>
     </div>
 
-    <div class="panel" id="panel">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-        <button type="button" class="btn btn-p" style="padding:9px 16px;font-size:14px" onclick="exportCSV()">
-          <span data-ar>تصدير CSV</span>
-          <span data-en>Export CSV</span>
-        </button>
-
-        <button type="button" class="btn btn-o" style="padding:9px 16px;font-size:14px" onclick="copyAll()">
-          <span data-ar>نسخ السجل</span>
-          <span data-en>Copy records</span>
-        </button>
-
-        <button type="button" class="btn btn-o" style="padding:9px 16px;font-size:14px;color:#b91c1c;border-color:#fecaca" onclick="clearAll()">
-          <span data-ar>مسح السجل</span>
-          <span data-en>Clear records</span>
-        </button>
-      </div>
-
-      <div id="tbl" style="color:#5b6b78"></div>
+    <div class="local-panel" id="localPanel">
+      <div id="localTable"></div>
     </div>
 
-    <div class="fbot">
+    <div class="footer-bottom">
       <span>
         © 2026
         <span data-ar>منصة جواز الميثاق — جميع الحقوق محفوظة للمدرسة.</span>
@@ -1683,8 +1524,8 @@ body.en option[data-en-opt]{display:block!important}
       </span>
 
       <span>
-        <span data-ar>الأرقام في البطاقة التوضيحية نموذجية.</span>
-        <span data-en>Figures in the sample card are illustrative.</span>
+        <span data-ar>السجل المركزي محفوظ في Google Sheets.</span>
+        <span data-en>The central record is stored in Google Sheets.</span>
       </span>
     </div>
   </div>
@@ -1693,243 +1534,297 @@ body.en option[data-en-opt]{display:block!important}
 <script>
 'use strict';
 
-var K = 'mithaq_ack';
-var V = 'mithaq_visits';
-var L = 'mithaq_lang';
+/*
+  رابط Web App الحالي.
+  إذا أنشأت Deployment جديدًا بدل تحديث القديم،
+  استبدل هذا الرابط برابط /exec الجديد.
+*/
+var SHEETS_URL =
+  'https://script.google.com/macros/library/d/1BefjzXqm5KLwJCiL9PobnA167VfCO6FWNiTAOlvNlydX115d1-kvwvD5/6';
 
-var SHEETS_URL = 'https://script.google.com/macros/library/d/1BefjzXqm5KLwJCiL9PobnA167VfCO6FWNiTAOlvNlydX115d1-kvwvD5/5';
+var STORAGE_KEY = 'mithaq_ack';
+var LANGUAGE_KEY = 'mithaq_lang';
+var VISITS_KEY = 'mithaq_visits';
 
-var MAX_FILE_BYTES = 5 * 1024 * 1024;
-var selectedFile = null;
+var MAX_FILE_BYTES = 2 * 1024 * 1024;
 
-var T = {
+var ALLOWED_EXTENSIONS = [
+  'jpg',
+  'jpeg',
+  'png',
+  'webp',
+  'pdf',
+  'doc',
+  'docx'
+];
+
+var TEXT = {
   ar: {
-    title: 'منصة جواز الميثاق | Mithaq Passport',
-    visit: function(n) {
-      return 'تم فتح الصفحة ' + n + ' مرة على هذا الجهاز';
+    visit: function(number) {
+      return 'تم فتح الصفحة ' + number + ' مرة على هذا الجهاز';
     },
-    fillreq: 'يرجى تعبئة الاسم والصفة والصف.',
-    agree: 'يرجى تأكيد الاطلاع قبل الإرسال.',
-    filebig: 'حجم الملف يتجاوز 5 ميغابايت. يرجى اختيار ملف أصغر.',
-    filetype: 'نوع الملف غير مدعوم. المسموح: صورة أو PDF أو Word.',
-    sending: 'جارٍ الإرسال والرفع، يرجى الانتظار...',
-    done: 'تم تسجيل التوثيق بنجاح. رقم التوثيق: ',
-    withfile: ' (مع المرفق)',
-    copy: 'نسخ نص التوثيق لإرساله للمعلم',
-    empty: 'لا توجد توثيقات مسجلة على هذا الجهاز بعد.',
-    th: ['#', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'المرفق', 'التاريخ'],
-    yes: 'نعم',
-    no: '-',
-    rempty: 'السجل فارغ',
-    copied: 'تم النسخ',
-    link: 'تم نسخ الرابط',
-    cleared: 'سيتم مسح التوثيقات المحفوظة على هذا الجهاز فقط. متابعة؟',
-    rec: 'توثيق اطلاع على مبادرة جواز الميثاق',
-    rid: 'رقم التوثيق',
-    rn: 'الاسم',
-    rr: 'الصفة',
-    rc: 'الصف',
-    rp: 'التواصل',
-    rf: 'المرفق',
-    rd: 'التاريخ',
-    ccol: ['رقم التوثيق', 'الاسم', 'الصفة', 'الصف', 'التواصل', 'ملاحظة', 'المرفق', 'التاريخ']
+    required: 'يرجى كتابة الاسم واختيار الصفة وكتابة الصف أو القسم.',
+    agreement: 'يرجى الموافقة على إقرار الاطلاع قبل الإرسال.',
+    fileSize: 'حجم الملف أكبر من 2 ميغابايت. اختر ملفًا أصغر.',
+    fileType: 'نوع الملف غير مسموح. اختر صورة أو PDF أو Word.',
+    sendingRecord: 'جارٍ إرسال بيانات التوثيق...',
+    sendingFile: 'وصلت البيانات، وجارٍ رفع المرفق إلى Google Drive...',
+    success: 'تم إرسال التوثيق إلى سجل المدرسة بنجاح.',
+    successFile: 'تم إرسال التوثيق ورفع المرفق بنجاح.',
+    partial: 'تم إرسال بيانات التوثيق، لكن تعذر إرسال المرفق. جرّب ملفًا أصغر.',
+    failed: 'تعذر إرسال التوثيق. تحقق من الإنترنت ورابط Apps Script ثم حاول مرة أخرى.',
+    copied: 'تم نسخ رابط الصفحة.',
+    empty: 'لا توجد توثيقات محفوظة على هذا الجهاز.',
+    headers: [
+      'رقم التوثيق',
+      'الاسم',
+      'الصفة',
+      'الصف أو القسم',
+      'التواصل',
+      'الملاحظة',
+      'المرفق',
+      'التاريخ'
+    ],
+    roles: {
+      student: 'طالب',
+      parent: 'ولي أمر',
+      teacher: 'معلم',
+      admin: 'إداري'
+    }
   },
 
   en: {
-    title: 'Mithaq Passport | Confirmation Portal',
-    visit: function(n) {
-      return 'This page has been opened ' + n + ' time(s) on this device';
+    visit: function(number) {
+      return 'This page has been opened ' + number + ' time(s) on this device';
     },
-    fillreq: 'Please enter your name, role and grade or department.',
-    agree: 'Please confirm that you have read the page before submitting.',
-    filebig: 'The file exceeds 5 MB. Please choose a smaller file.',
-    filetype: 'This file type is not supported. Allowed: image, PDF or Word.',
-    sending: 'Submitting and uploading, please wait...',
-    done: 'Confirmation recorded successfully. Reference: ',
-    withfile: ' (with attachment)',
-    copy: 'Copy the confirmation text to send to the teacher',
-    empty: 'No confirmations have been saved on this device.',
-    th: ['#', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'File', 'Date'],
-    yes: 'Yes',
-    no: '-',
-    rempty: 'No records',
-    copied: 'Copied',
-    link: 'Page link copied',
-    cleared: 'This will delete records saved on this device only. Continue?',
-    rec: 'Mithaq Passport reading confirmation',
-    rid: 'Reference',
-    rn: 'Name',
-    rr: 'Role',
-    rc: 'Grade',
-    rp: 'Contact',
-    rf: 'Attachment',
-    rd: 'Date',
-    ccol: ['Reference', 'Name', 'Role', 'Grade', 'Contact', 'Note', 'File', 'Date']
+    required: 'Please enter the name, select a role and enter the grade or department.',
+    agreement: 'Please confirm that you have read the page before submitting.',
+    fileSize: 'The file is larger than 2 MB. Please choose a smaller file.',
+    fileType: 'This file type is not supported. Choose an image, PDF or Word file.',
+    sendingRecord: 'Sending the confirmation details...',
+    sendingFile: 'Details sent. The attachment is now being uploaded to Google Drive...',
+    success: 'The confirmation was sent to the school record successfully.',
+    successFile: 'The confirmation and attachment were sent successfully.',
+    partial: 'The confirmation was sent, but the attachment could not be uploaded. Try a smaller file.',
+    failed: 'The confirmation could not be sent. Check the internet connection and Apps Script URL.',
+    copied: 'Page link copied.',
+    empty: 'No confirmations are saved on this device.',
+    headers: [
+      'Reference',
+      'Name',
+      'Role',
+      'Grade or department',
+      'Contact',
+      'Note',
+      'Attachment',
+      'Date'
+    ],
+    roles: {
+      student: 'Student',
+      parent: 'Parent',
+      teacher: 'Teacher',
+      admin: 'Administrator'
+    }
   }
 };
-
-var ALLOWED_EXT = ['jpg','jpeg','png','webp','pdf','doc','docx'];
 
 function currentLanguage() {
   return document.body.classList.contains('en') ? 'en' : 'ar';
 }
 
-function toggleLang() {
-  setLang(currentLanguage() === 'en' ? 'ar' : 'en');
+function setLanguage(language) {
+  var selectedLanguage = language === 'en' ? 'en' : 'ar';
+  var english = selectedLanguage === 'en';
+
+  document.body.classList.toggle('en', english);
+  document.documentElement.lang = selectedLanguage;
+  document.documentElement.dir = english ? 'ltr' : 'rtl';
+
+  localStorage.setItem(LANGUAGE_KEY, selectedLanguage);
+
+  document.querySelectorAll(
+    '[data-' + selectedLanguage + '-placeholder]'
+  ).forEach(function(element) {
+    element.placeholder = element.getAttribute(
+      'data-' + selectedLanguage + '-placeholder'
+    );
+  });
+
+  document.querySelectorAll(
+    'option[data-' + selectedLanguage + '-label]'
+  ).forEach(function(option) {
+    option.textContent = option.getAttribute(
+      'data-' + selectedLanguage + '-label'
+    );
+  });
+
+  var placeholder = document.getElementById('rolePlaceholder');
+
+  if (placeholder) {
+    placeholder.textContent = english
+      ? 'Select role'
+      : 'اختر الصفة';
+  }
+
+  updateVisitsText();
+  renderLocalRecords();
 }
 
-function setLang(language) {
-  var selectedLanguage = language === 'en' ? 'en' : 'ar';
-  var isEnglish = selectedLanguage === 'en';
-
-  document.body.classList.toggle('en', isEnglish);
-  document.documentElement.lang = selectedLanguage;
-  document.documentElement.dir = isEnglish ? 'ltr' : 'rtl';
-  document.title = T[selectedLanguage].title;
-
-  try {
-    localStorage.setItem(L, selectedLanguage);
-  } catch (error) {
-    console.warn('Language preference could not be saved.');
-  }
-
-  document.querySelectorAll('[data-' + selectedLanguage + '-ph]').forEach(function(element) {
-    element.placeholder = element.getAttribute('data-' + selectedLanguage + '-ph');
-  });
-
-  document.querySelectorAll('option[data-' + selectedLanguage + '-opt]').forEach(function(option) {
-    option.textContent = option.getAttribute('data-' + selectedLanguage + '-opt');
-  });
-
-  var rolePlaceholder = document.getElementById('rolePlaceholder');
-
-  if (rolePlaceholder) {
-    rolePlaceholder.textContent = isEnglish ? 'Select role' : 'اختر الصفة';
-  }
-
-  var visitCount = parseInt(localStorage.getItem(V) || '1', 10);
-  var visitsElement = document.getElementById('visits');
-
-  if (visitsElement) {
-    visitsElement.textContent = T[selectedLanguage].visit(visitCount);
-  }
-
-  paint();
+function toggleLanguage() {
+  setLanguage(
+    currentLanguage() === 'ar' ? 'en' : 'ar'
+  );
 }
 
 function toggleMobileMenu() {
-  var menu = document.getElementById('mob');
+  var menu = document.getElementById('mobileMenu');
 
-  if (!menu) {
-    return;
-  }
-
-  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  menu.style.display =
+    menu.style.display === 'block' ? 'none' : 'block';
 }
 
 function closeMobileMenu() {
-  var menu = document.getElementById('mob');
-
-  if (menu) {
-    menu.style.display = 'none';
-  }
+  document.getElementById('mobileMenu').style.display = 'none';
 }
 
-function fileExtension(name) {
-  var parts = String(name || '').split('.');
-  return parts.length > 1 ? parts.pop().toLowerCase() : '';
+function updateVisitsText() {
+  var count = parseInt(
+    localStorage.getItem(VISITS_KEY) || '1',
+    10
+  );
+
+  document.getElementById('visits').textContent =
+    TEXT[currentLanguage()].visit(count);
 }
 
-var fileInput = document.getElementById('file');
+function getFileExtension(fileName) {
+  var parts = String(fileName || '')
+    .toLowerCase()
+    .split('.');
 
-if (fileInput) {
-  fileInput.addEventListener('change', function() {
-    var translations = T[currentLanguage()];
-    var errorElement = document.getElementById('er');
-
-    errorElement.style.display = 'none';
-    selectedFile = null;
-
-    if (!this.files || !this.files.length) {
-      updateFileLabel();
-      return;
-    }
-
-    var file = this.files[0];
-
-    if (ALLOWED_EXT.indexOf(fileExtension(file.name)) === -1) {
-      errorElement.textContent = translations.filetype;
-      errorElement.style.display = 'block';
-      this.value = '';
-      updateFileLabel();
-      return;
-    }
-
-    if (file.size > MAX_FILE_BYTES) {
-      errorElement.textContent = translations.filebig;
-      errorElement.style.display = 'block';
-      this.value = '';
-      updateFileLabel();
-      return;
-    }
-
-    selectedFile = file;
-    updateFileLabel();
-  });
+  return parts.length > 1 ? parts.pop() : '';
 }
 
-function updateFileLabel() {
-  var chosen = document.getElementById('fileChosen');
-  var nameElement = document.getElementById('fileName');
+function validateFile(file) {
+  var languageText = TEXT[currentLanguage()];
 
-  if (selectedFile) {
-    nameElement.textContent = selectedFile.name;
-    chosen.style.display = 'flex';
-  } else {
-    nameElement.textContent = '';
-    chosen.style.display = 'none';
-  }
-}
-
-function clearFile() {
-  selectedFile = null;
-
-  if (fileInput) {
-    fileInput.value = '';
+  if (!file) {
+    return '';
   }
 
-  updateFileLabel();
+  if (
+    ALLOWED_EXTENSIONS.indexOf(
+      getFileExtension(file.name)
+    ) === -1
+  ) {
+    return languageText.fileType;
+  }
+
+  if (file.size > MAX_FILE_BYTES) {
+    return languageText.fileSize;
+  }
+
+  return '';
 }
 
-function readFileAsBase64(file) {
+function readFileAsDataURL(file) {
   return new Promise(function(resolve, reject) {
     var reader = new FileReader();
+
     reader.onload = function() {
       resolve(reader.result);
     };
+
     reader.onerror = function() {
-      reject(reader.error);
+      reject(
+        reader.error || new Error('FileReader error')
+      );
     };
+
     reader.readAsDataURL(file);
   });
 }
 
-function getRecords() {
+function postToAppsScript(payload) {
+  return fetch(SHEETS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    cache: 'no-store',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify(payload)
+  });
+}
+
+function generateReference() {
+  return 'MTQ-' +
+    Date.now().toString().slice(-8) +
+    Math.floor(Math.random() * 10);
+}
+
+function hideMessages() {
+  document.getElementById('successMessage').style.display = 'none';
+  document.getElementById('errorMessage').style.display = 'none';
+  document.getElementById('warningMessage').style.display = 'none';
+}
+
+function showMessage(type, message) {
+  hideMessages();
+
+  var element;
+
+  if (type === 'success') {
+    element = document.getElementById('successMessage');
+  } else if (type === 'warning') {
+    element = document.getElementById('warningMessage');
+  } else {
+    element = document.getElementById('errorMessage');
+  }
+
+  element.textContent = message;
+  element.style.display = 'block';
+  element.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+function setSubmitting(submitting, message) {
+  var button = document.getElementById('submitButton');
+
+  button.disabled = submitting;
+
+  if (message) {
+    button.textContent = message;
+  } else {
+    button.innerHTML =
+      currentLanguage() === 'ar'
+        ? '<span>إرسال التوثيق</span>'
+        : '<span>Submit confirmation</span>';
+  }
+}
+
+function getLocalRecords() {
   try {
-    return JSON.parse(localStorage.getItem(K) || '[]');
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || '[]'
+    );
   } catch (error) {
     return [];
   }
 }
 
-function saveRecords(records) {
-  try {
-    localStorage.setItem(K, JSON.stringify(records));
-  } catch (error) {
-    console.warn('Records could not be saved locally.');
-  }
+function saveLocalRecord(record) {
+  var records = getLocalRecords();
 
-  paint();
+  records.unshift(record);
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(records)
+  );
+
+  renderLocalRecords();
 }
 
 function escapeHTML(value) {
@@ -1941,344 +1836,372 @@ function escapeHTML(value) {
     .replace(/'/g, '&#039;');
 }
 
-function paint() {
-  var language = currentLanguage();
-  var translations = T[language];
-  var records = getRecords();
-  var countElement = document.getElementById('cnt');
-  var tableElement = document.getElementById('tbl');
+function renderLocalRecords() {
+  var records = getLocalRecords();
+  var languageText = TEXT[currentLanguage()];
+  var tableContainer = document.getElementById('localTable');
 
-  if (countElement) {
-    countElement.textContent = records.length;
-  }
-
-  if (!tableElement) {
-    return;
-  }
+  document.getElementById('localCount').textContent =
+    records.length;
 
   if (!records.length) {
-    tableElement.innerHTML = '<p>' + escapeHTML(translations.empty) + '</p>';
+    tableContainer.innerHTML =
+      '<p>' + escapeHTML(languageText.empty) + '</p>';
     return;
   }
 
   var html = '<table><thead><tr>';
 
-  translations.th.forEach(function(heading) {
-    html += '<th>' + escapeHTML(heading) + '</th>';
+  languageText.headers.forEach(function(header) {
+    html += '<th>' + escapeHTML(header) + '</th>';
   });
 
   html += '</tr></thead><tbody>';
 
-  records.forEach(function(record, index) {
+  records.forEach(function(record) {
     html += '<tr>';
-    html += '<td>' + (index + 1) + '</td>';
-    html += '<td>' + escapeHTML(record.n) + '</td>';
-    html += '<td>' + escapeHTML(record.r) + '</td>';
-    html += '<td>' + escapeHTML(record.c) + '</td>';
-    html += '<td>' + escapeHTML(record.p) + '</td>';
-    html += '<td>' + escapeHTML(record.m || '-') + '</td>';
-    html += '<td>' + escapeHTML(record.f ? translations.yes : translations.no) + '</td>';
-    html += '<td>' + escapeHTML(record.d) + '</td>';
+    html += '<td>' + escapeHTML(record.id) + '</td>';
+    html += '<td>' + escapeHTML(record.name) + '</td>';
+    html += '<td>' + escapeHTML(record.role) + '</td>';
+    html += '<td>' + escapeHTML(record.grade) + '</td>';
+    html += '<td>' + escapeHTML(record.contact) + '</td>';
+    html += '<td>' + escapeHTML(record.note || '-') + '</td>';
+    html += '<td>' + escapeHTML(record.fileName || '-') + '</td>';
+    html += '<td>' + escapeHTML(record.date) + '</td>';
     html += '</tr>';
   });
 
   html += '</tbody></table>';
-  tableElement.innerHTML = html;
-}
-
-function sendToGoogleSheets(payload) {
-  return fetch(SHEETS_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify(payload)
-  });
-}
-
-var form = document.getElementById('f');
-
-if (form) {
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();
-
-    var language = currentLanguage();
-    var translations = T[language];
-
-    var nameInput = document.getElementById('nm');
-    var roleInput = document.getElementById('rl');
-    var classInput = document.getElementById('cl');
-    var contactInput = document.getElementById('ph');
-    var messageInput = document.getElementById('ms');
-    var agreementInput = document.getElementById('ag');
-    var errorElement = document.getElementById('er');
-    var successElement = document.getElementById('ok');
-    var submitButton = document.getElementById('submitButton');
-
-    var name = nameInput.value.trim();
-    var role = roleInput.value;
-    var studentClass = classInput.value.trim();
-    var contact = contactInput.value.trim();
-    var message = messageInput.value.trim();
-    var agreed = agreementInput.checked;
-
-    successElement.style.display = 'none';
-    errorElement.style.display = 'none';
-
-    if (!name || !role || !studentClass) {
-      errorElement.textContent = translations.fillreq;
-      errorElement.style.display = 'block';
-      errorElement.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-
-    if (!agreed) {
-      errorElement.textContent = translations.agree;
-      errorElement.style.display = 'block';
-      errorElement.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-
-    var reference = 'MTQ-' + Date.now().toString().slice(-8);
-    var date = new Date().toLocaleString(language === 'en' ? 'en-GB' : 'ar-AE');
-
-    var record = {
-      id: reference,
-      n: name,
-      r: role,
-      c: studentClass,
-      p: contact || '-',
-      m: message,
-      f: selectedFile ? selectedFile.name : '',
-      d: date,
-      lang: language
-    };
-
-    var records = getRecords();
-    records.unshift(record);
-    saveRecords(records);
-
-    submitButton.disabled = true;
-    submitButton.style.opacity = '.65';
-
-    var fileRef = selectedFile;
-
-    function finish() {
-      submitButton.disabled = false;
-      submitButton.style.opacity = '1';
-
-      successElement.innerHTML =
-        escapeHTML(translations.done + reference + (fileRef ? translations.withfile : '')) +
-        '<small>' +
-        escapeHTML(name + ' • ' + role + ' • ' + studentClass + ' • ' + date) +
-        '</small>' +
-        '<small style="margin-top:8px">' +
-        '<a href="#" onclick="copyRecord(\'' + reference + '\');return false" style="color:#047857;text-decoration:underline">' +
-        escapeHTML(translations.copy) +
-        '</a>' +
-        '</small>';
-
-      successElement.style.display = 'block';
-      form.reset();
-      clearFile();
-      successElement.scrollIntoView({behavior:'smooth', block:'center'});
-    }
-
-    var payload = {
-      id: reference,
-      n: name,
-      r: role,
-      c: studentClass,
-      p: contact || '-',
-      m: message,
-      lang: language
-    };
-
-    if (fileRef) {
-      readFileAsBase64(fileRef)
-        .then(function(dataUrl) {
-          payload.fileName = fileRef.name;
-          payload.fileType = fileRef.type || 'application/octet-stream';
-          payload.fileData = dataUrl;
-          return sendToGoogleSheets(payload);
-        })
-        .catch(function(error) {
-          console.warn('File submission could not be confirmed.', error);
-          return sendToGoogleSheets(payload);
-        })
-        .finally(finish);
-    } else {
-      sendToGoogleSheets(payload)
-        .catch(function(error) {
-          console.warn('Submission could not be confirmed.', error);
-        })
-        .finally(finish);
-    }
-  });
-}
-
-function copyRecord(reference) {
-  var translations = T[currentLanguage()];
-  var record = getRecords().filter(function(item) {
-    return item.id === reference;
-  })[0];
-
-  if (!record) {
-    return;
-  }
-
-  var text =
-    translations.rec + '\n' +
-    translations.rid + ': ' + record.id + '\n' +
-    translations.rn + ': ' + record.n + '\n' +
-    translations.rr + ': ' + record.r + '\n' +
-    translations.rc + ': ' + record.c + '\n' +
-    translations.rp + ': ' + record.p + '\n' +
-    translations.rf + ': ' + (record.f || translations.no) + '\n' +
-    translations.rd + ': ' + record.d;
-
-  copyText(text, translations.copied);
-}
-
-function copyAll() {
-  var translations = T[currentLanguage()];
-  var records = getRecords();
-
-  if (!records.length) {
-    alert(translations.rempty);
-    return;
-  }
-
-  var text = records.map(function(record, index) {
-    return (index + 1) + '. ' +
-      record.n + ' | ' +
-      record.r + ' | ' +
-      record.c + ' | ' +
-      record.p + ' | ' +
-      (record.f || '-') + ' | ' +
-      record.d;
-  }).join('\n');
-
-  copyText(text, translations.copied);
-}
-
-function copyLink() {
-  copyText(window.location.href, T[currentLanguage()].link);
-}
-
-function copyText(text, message) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text)
-      .then(function() {
-        alert(message);
-      })
-      .catch(function() {
-        window.prompt('Copy:', text);
-      });
-
-    return;
-  }
-
-  window.prompt('Copy:', text);
+  tableContainer.innerHTML = html;
 }
 
 function csvCell(value) {
-  var text = String(value == null ? '' : value).replace(/"/g, '""');
-  return '"' + text + '"';
+  return '"' +
+    String(value == null ? '' : value)
+      .replace(/"/g, '""') +
+    '"';
 }
 
-function exportCSV() {
-  var translations = T[currentLanguage()];
-  var records = getRecords();
+function exportLocalCSV(event) {
+  event.preventDefault();
+
+  var records = getLocalRecords();
+  var languageText = TEXT[currentLanguage()];
 
   if (!records.length) {
-    alert(translations.rempty);
+    alert(languageText.empty);
     return;
   }
 
-  var rows = [];
-  rows.push(translations.ccol.map(csvCell).join(','));
+  var rows = [
+    languageText.headers.map(csvCell).join(',')
+  ];
 
   records.forEach(function(record) {
     rows.push([
       record.id,
-      record.n,
-      record.r,
-      record.c,
-      record.p,
-      record.m || '',
-      record.f || '',
-      record.d
+      record.name,
+      record.role,
+      record.grade,
+      record.contact,
+      record.note,
+      record.fileName,
+      record.date
     ].map(csvCell).join(','));
   });
 
   var csv = '\ufeff' + rows.join('\n');
+  var blob = new Blob(
+    [csv],
+    {type:'text/csv;charset=utf-8'}
+  );
 
-  try {
-    var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
-    var link = document.createElement('a');
-    var objectURL = URL.createObjectURL(blob);
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
 
-    link.href = objectURL;
-    link.download = 'mithaq-confirmations.csv';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+  link.href = url;
+  link.download = 'mithaq-local-records.csv';
 
-    setTimeout(function() {
-      URL.revokeObjectURL(objectURL);
-    }, 1000);
-  } catch (error) {
-    copyText(csv, translations.copied);
-  }
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(function() {
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
-function clearAll() {
-  var translations = T[currentLanguage()];
-
-  if (confirm(translations.cleared)) {
-    try {
-      localStorage.removeItem(K);
-    } catch (error) {
-      console.warn('Local records could not be cleared.');
-    }
-
-    paint();
-  }
-}
-
-function togglePanel(event) {
+function toggleLocalPanel(event) {
   event.preventDefault();
 
-  var panel = document.getElementById('panel');
+  var panel = document.getElementById('localPanel');
+  panel.classList.toggle('show');
 
-  if (!panel) {
+  if (panel.classList.contains('show')) {
+    panel.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
+}
+
+function copyPageLink() {
+  var languageText = TEXT[currentLanguage()];
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(window.location.href)
+      .then(function() {
+        alert(languageText.copied);
+      })
+      .catch(function() {
+        window.prompt('Copy:', window.location.href);
+      });
+  } else {
+    window.prompt('Copy:', window.location.href);
+  }
+}
+
+var roleInput = document.getElementById('role');
+var attachmentInput = document.getElementById('attachment');
+
+roleInput.addEventListener('change', function() {
+  var fileBox = document.getElementById('teacherFileBox');
+
+  if (this.value === 'teacher') {
+    fileBox.classList.add('show');
+  } else {
+    fileBox.classList.remove('show');
+    attachmentInput.value = '';
+    document.getElementById('fileName').style.display = 'none';
+  }
+});
+
+attachmentInput.addEventListener('change', function() {
+  hideMessages();
+
+  var file = this.files && this.files[0]
+    ? this.files[0]
+    : null;
+
+  var fileNameElement = document.getElementById('fileName');
+
+  if (!file) {
+    fileNameElement.style.display = 'none';
     return;
   }
 
-  panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+  var validationError = validateFile(file);
 
-  if (panel.style.display === 'block') {
-    panel.scrollIntoView({behavior:'smooth', block:'start'});
+  if (validationError) {
+    showMessage('error', validationError);
+    this.value = '';
+    fileNameElement.style.display = 'none';
+    return;
   }
-}
 
-var visitCount = 1;
+  fileNameElement.textContent =
+    file.name +
+    ' — ' +
+    (file.size / 1024 / 1024).toFixed(2) +
+    ' MB';
 
-try {
-  visitCount = parseInt(localStorage.getItem(V) || '0', 10) + 1;
-  localStorage.setItem(V, String(visitCount));
-} catch (error) {
-  console.warn('Visit count could not be saved.');
-}
+  fileNameElement.style.display = 'block';
+});
 
-var savedLanguage = 'ar';
+document
+  .getElementById('confirmationForm')
+  .addEventListener('submit', async function(event) {
+    event.preventDefault();
+    hideMessages();
 
-try {
-  savedLanguage = localStorage.getItem(L) || 'ar';
-} catch (error) {
-  savedLanguage = 'ar';
-}
+    var language = currentLanguage();
+    var languageText = TEXT[language];
 
-setLang(savedLanguage);
+    var name = document
+      .getElementById('fullName')
+      .value
+      .trim();
+
+    var roleCode = roleInput.value;
+
+    var grade = document
+      .getElementById('grade')
+      .value
+      .trim();
+
+    var contact = document
+      .getElementById('contact')
+      .value
+      .trim();
+
+    var note = document
+      .getElementById('note')
+      .value
+      .trim();
+
+    var agreed = document
+      .getElementById('agreement')
+      .checked;
+
+    var selectedFile =
+      attachmentInput.files &&
+      attachmentInput.files[0]
+        ? attachmentInput.files[0]
+        : null;
+
+    if (!name || !roleCode || !grade) {
+      showMessage('error', languageText.required);
+      return;
+    }
+
+    if (!agreed) {
+      showMessage('error', languageText.agreement);
+      return;
+    }
+
+    if (selectedFile) {
+      var fileValidationError =
+        validateFile(selectedFile);
+
+      if (fileValidationError) {
+        showMessage('error', fileValidationError);
+        return;
+      }
+    }
+
+    var reference = generateReference();
+    var roleText = languageText.roles[roleCode];
+    var date = new Date().toLocaleString(
+      language === 'ar' ? 'ar-AE' : 'en-GB'
+    );
+
+    var recordPayload = {
+      action: 'record',
+      id: reference,
+      n: name,
+      r: roleText,
+      c: grade,
+      p: contact || '-',
+      m: note || '',
+      lang: language
+    };
+
+    setSubmitting(
+      true,
+      languageText.sendingRecord
+    );
+
+    try {
+      /*
+        الطلب الأول يرسل بيانات التوثيق فقط.
+      */
+      await postToAppsScript(recordPayload);
+
+    } catch (recordError) {
+      console.error(recordError);
+      setSubmitting(false);
+      showMessage('error', languageText.failed);
+      return;
+    }
+
+    var attachmentSucceeded = true;
+
+    if (selectedFile) {
+      setSubmitting(
+        true,
+        languageText.sendingFile
+      );
+
+      try {
+        var fileData =
+          await readFileAsDataURL(selectedFile);
+
+        var attachmentPayload = {
+          action: 'attachment',
+          id: reference,
+          fileName: selectedFile.name,
+          fileType:
+            selectedFile.type ||
+            'application/octet-stream',
+          fileData: fileData
+        };
+
+        /*
+          الطلب الثاني يرفع المرفق فقط،
+          ثم يضع رابطه في العمود الثامن.
+        */
+        await postToAppsScript(
+          attachmentPayload
+        );
+
+      } catch (fileError) {
+        console.error(fileError);
+        attachmentSucceeded = false;
+      }
+    }
+
+    saveLocalRecord({
+      id: reference,
+      name: name,
+      role: roleText,
+      grade: grade,
+      contact: contact || '-',
+      note: note,
+      fileName:
+        selectedFile
+          ? selectedFile.name
+          : '',
+      date: date
+    });
+
+    setSubmitting(false);
+
+    if (selectedFile && !attachmentSucceeded) {
+      showMessage(
+        'warning',
+        languageText.partial +
+        ' رقم التوثيق: ' +
+        reference
+      );
+      return;
+    }
+
+    showMessage(
+      'success',
+      (
+        selectedFile
+          ? languageText.successFile
+          : languageText.success
+      ) +
+      ' رقم التوثيق: ' +
+      reference
+    );
+
+    this.reset();
+    document
+      .getElementById('teacherFileBox')
+      .classList
+      .remove('show');
+
+    document
+      .getElementById('fileName')
+      .style
+      .display = 'none';
+  });
+
+var visits = parseInt(
+  localStorage.getItem(VISITS_KEY) || '0',
+  10
+) + 1;
+
+localStorage.setItem(
+  VISITS_KEY,
+  String(visits)
+);
+
+setLanguage(
+  localStorage.getItem(LANGUAGE_KEY) || 'ar'
+);
 </script>
 
 </body>
